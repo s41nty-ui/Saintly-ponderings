@@ -5,7 +5,7 @@ image: /brand_assets/photo_faces_blurred-1.jpg
 image_alt: " T-shirt"
 image_fit: Narrow (portrait photos)
 heading: Got wa t-shirts!
-text_image_size: Half width
+text_image_size: Full width
 image_position: 50% 50%
 image_background: "#181818"
 ---
