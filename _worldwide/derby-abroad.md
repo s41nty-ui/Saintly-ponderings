@@ -29,6 +29,6 @@ It would appear Israeli Jews dislike Arabs more than Netanyahu and the associate
 
 Netanyahu and his allies say the election was stolen, but election officials and police say they have found no evidence of widespread fraud . Sound familiar.
 
-Latest news is Gadi Eisenkot has struck a coalition deal with Yair Golan's left-leaning Democrats, bringing the country's opposition closer to forming a government.
+UPDATE: Latest news is Gadi Eisenkot has struck a coalition deal with Yair Golan's left-leaning Democrats, bringing the country's opposition closer to forming a government.
 
 Watch this space.
