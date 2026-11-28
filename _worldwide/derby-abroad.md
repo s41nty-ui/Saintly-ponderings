@@ -27,10 +27,8 @@ Arabs make up over 20% of the Israeli population but neither of the main players
 
 It would appear Israeli Jews dislike Arabs more than Netanyahu and the associated settler violence, oppression of free will, genocide etc.
 
-So now we wait until further elections take place in a few months.
+Netanyahu and his allies say the election was stolen, but election officials and police say they have found no evidence of widespread fraud . Sound familiar.
 
-Oh, nearly forgot, Netanyahu and his allies say the election was stolen, but election officials and police say they have found no evidence of widespread fraud . Sound familiar.
-
-UPDATE: Gadi Eisenkot has struck a coalition deal with Yair Golan's left-leaning Democrats, bringing the country's opposition closer to forming a government.
+Latest news is Gadi Eisenkot has struck a coalition deal with Yair Golan's left-leaning Democrats, bringing the country's opposition closer to forming a government.
 
 Watch this space.
