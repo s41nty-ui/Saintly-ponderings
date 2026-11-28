@@ -7,8 +7,6 @@ image_fit: Fill the frame
 heading: And we thought we had problems!
 image_position: 50% 30%
 ---
-This is how I see it, although in summary Netanyahu is not going anywhere for a while.
-
 Prime Minister Benjamin Netanyahu’s bloc finished with 53 seats.
 
 The opposition bloc led by Gadi Eisenkot, Israel's former military chief, finished with 48. 
