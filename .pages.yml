@@ -44,6 +44,13 @@ content:
       - name: body
         label: Text
         type: rich-text
+      - name: text_image_size
+        label: Size of pictures in the text
+        description: "For pictures added inside the Text box. Smaller sizes are centred."
+        type: select
+        default: "Full width"
+        options:
+          values: ["Full width", "Half width", "Third width"]
       - name: image_position
         label: "Advanced: picture position"
         description: "Which part of the picture to keep when it is cropped, e.g. 50% 30% (across, down). Leave as is if unsure."
@@ -93,6 +100,13 @@ content:
       - name: body
         label: Text
         type: rich-text
+      - name: text_image_size
+        label: Size of pictures in the text
+        description: "For pictures added inside the Text box. Smaller sizes are centred."
+        type: select
+        default: "Full width"
+        options:
+          values: ["Full width", "Half width", "Third width"]
       - name: image_position
         label: "Advanced: picture position"
         description: "Which part of the picture to keep when it is cropped, e.g. 50% 30% (across, down). Leave as is if unsure."
@@ -142,6 +156,13 @@ content:
       - name: body
         label: Text
         type: rich-text
+      - name: text_image_size
+        label: Size of pictures in the text
+        description: "For pictures added inside the Text box. Smaller sizes are centred."
+        type: select
+        default: "Full width"
+        options:
+          values: ["Full width", "Half width", "Third width"]
       - name: image_position
         label: "Advanced: picture position"
         description: "Which part of the picture to keep when it is cropped, e.g. 50% 30% (across, down). Leave as is if unsure."
@@ -191,6 +212,13 @@ content:
       - name: body
         label: Text
         type: rich-text
+      - name: text_image_size
+        label: Size of pictures in the text
+        description: "For pictures added inside the Text box. Smaller sizes are centred."
+        type: select
+        default: "Full width"
+        options:
+          values: ["Full width", "Half width", "Third width"]
       - name: image_position
         label: "Advanced: picture position"
         description: "Which part of the picture to keep when it is cropped, e.g. 50% 30% (across, down). Leave as is if unsure."

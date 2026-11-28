@@ -143,6 +143,10 @@
   .row-text p{margin:0 0 .9em;font-size:15px;line-height:1.6}
   .row-text p:last-of-type{margin-bottom:0}
   .row-body > .cut{display:none}
+  /* "Size of pictures in the text" (Pages CMS): shrink and centre pictures inside the article text */
+  .imgs-half img,.imgs-third img{margin-left:auto;margin-right:auto}
+  .imgs-half img{max-width:50%}
+  .imgs-third img{max-width:33.333%}
   /* Mobile: summaries live in the report box, so rows show only title, photo, heading and date */
   @media (max-width:899px){.row-text .row-body,.row-text p,.row > div > p{display:none}.row-text-h{margin:4px 0 0}}
   /* Desktop: a row with no overflow text has nothing extra on its report page, so no arrow and no link */

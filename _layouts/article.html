@@ -78,6 +78,11 @@
   .fit-probe .row-text p{margin:0 0 .9em;font-size:15px;line-height:1.6}
   .fit-probe .row-text p:last-of-type{margin-bottom:0}
 
+  /* "Size of pictures in the text" (Pages CMS): shrink and centre pictures inside the article text */
+  .imgs-half img,.imgs-third img{margin-left:auto;margin-right:auto}
+  .imgs-half img{max-width:50%}
+  .imgs-third img{max-width:33.333%}
+
   .btn{display:inline-grid;place-items:center;height:44px;padding:0 22px;background:var(--dark);color:#fff;font-weight:600;font-size:14px;border-radius:6px;box-shadow:0 1px 2px rgba(36,20,21,.25),0 6px 16px -4px rgba(36,20,21,.4);transition:transform .35s var(--spring),opacity .15s}
   .btn:hover{background:#3a2526;transform:translateY(-1px)}
   .btn:active{background:#170c0d;transform:scale(.97)}
@@ -115,7 +120,7 @@
       </a>
       <div class="panel">
         <h1 class="sec-title">{{ page.title | escape }}</h1>
-        <div class="head-text">
+        <div class="head-text{% if page.text_image_size contains "Half" %} imgs-half{% elsif page.text_image_size contains "Third" %} imgs-third{% endif %}">
 {{ content }}
         </div>
         <p class="meta mobile-only"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%-d %B %Y" }}</time></p>
@@ -132,7 +137,7 @@
   </div>
 </footer>
 
-<div class="fit-probe" aria-hidden="true"><div class="wrap"><div class="fp-panel"><div class="fp-row"><div><div class="row-feature">{% if page.image and page.image != "" %}<div class="row-pic"></div>{% endif %}<div class="row-text">{% if page.heading and page.heading != "" %}<h4 class="row-text-h">{{ page.heading | escape }}</h4>{% endif %}<div class="row-body">{{ content }}</div></div></div></div><svg width="20" height="20"></svg></div></div></div></div>
+<div class="fit-probe" aria-hidden="true"><div class="wrap"><div class="fp-panel"><div class="fp-row"><div><div class="row-feature">{% if page.image and page.image != "" %}<div class="row-pic"></div>{% endif %}<div class="row-text">{% if page.heading and page.heading != "" %}<h4 class="row-text-h">{{ page.heading | escape }}</h4>{% endif %}<div class="row-body{% if page.text_image_size contains "Half" %} imgs-half{% elsif page.text_image_size contains "Third" %} imgs-third{% endif %}">{{ content }}</div></div></div></div><svg width="20" height="20"></svg></div></div></div></div>
 
 <script src="/assets/fit.js"></script>
 <script>SPWhenReady(SPLayoutArticle);</script>
