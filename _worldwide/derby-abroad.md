@@ -11,7 +11,7 @@ This is how I see it, although in summary Netanyahu is not going anywhere for a 
 
 Prime Minister Benjamin Netanyahu’s bloc finished with 53 seats.
 
-The opposition bloc led by Gadi Eisenkot finished with 48. 
+The opposition bloc led by Gadi Eisenkot, Israel's former military chief, finished with 48. 
 
 The Arab-led parties took 19 seats between them. They sit outside both blocs. 
 
@@ -28,3 +28,9 @@ Arabs make up over 20% of the Israeli population but neither of the main players
 It would appear Israeli Jews dislike Arabs more than Netanyahu and the associated settler violence, oppression of free will, genocide etc.
 
 So now we wait until further elections take place in a few months.
+
+Oh, nearly forgot, Netanyahu and his allies say the election was stolen, but election officials and police say they have found no evidence of widespread fraud . Sound familiar.
+
+UPDATE: Gadi Eisenkot has struck a coalition deal with Yair Golan's left-leaning Democrats, bringing the country's opposition closer to forming a government.
+
+Watch this space.
