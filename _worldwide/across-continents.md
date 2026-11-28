@@ -13,6 +13,8 @@ image_background: linear-gradient(to bottom,#2e0058 0%,#2d015a 56%,#230044 80%,#
 ---
 Will the Democrats go on an Impeachment rampage, and risk being viewed as vindictive and not focussing on the issues that matter to people? Maybe not, but surely they'll impeach a few, Hegseth for one. I've already got the popcorn ready.
 
+The Democrats will also block funding for wars and other things they don't like, but that power doesn't kick in until next year.
+
 Some Democrats are willing to cooperate with Trump to get stuff done, such as ending wars, changing immigration policy, improving medical services etc, and if that involves appealing to his ego so be it. It is a better option than waiting until 2029 for a change of president, whilst in the meantime Trump vetos every proposal.
 
 ![](/brand_assets/Veto.png)
