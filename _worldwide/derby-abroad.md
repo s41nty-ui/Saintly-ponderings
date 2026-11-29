@@ -5,6 +5,7 @@ image: /brand_assets/israeli-election.png
 image_alt: Side-by-side portraits of two Israeli political leaders
 image_fit: Fill the frame
 heading: And we thought we had problems!
+text_image_size: Full width
 image_position: 50% 30%
 ---
 In summary:
@@ -29,6 +30,5 @@ It would appear Israeli Jews dislike Arabs more than Netanyahu and the associate
 
 Netanyahu and his allies say the election was stolen, but election officials and police say they have found no evidence of widespread fraud. Sound familiar?
 
-UPDATE: Latest news is Gadi Eisenkot has struck a coalition deal with Yair Golan's left-leaning Democrats, bringing the country's opposition closer to forming a government.
+UPDATE: Very confusing. There are  reports that  Gadi Eisenkot has struck a coalition deal with Yair Golan's left-leaning Democrats, but also reports that Netanyahu is proposing a rotating government.
 
-Could be interesting.
