@@ -7,10 +7,11 @@ image_alt: "Scoreboard: Sunderland 1, Chelsea 0, full time, Premier League,
   of Light, attendance 46,388."
 image_fit: Show the whole picture
 heading: Well That Was Fun!
+text_image_size: Full width
 image_position: 50% 50%
 image_background: "#181818"
 ---
-Our aJohn had stayed up North for this one and there was something special in the air as we set off for the match.
+Our John had stayed up North for this one and there was something special in the air as we set off for the match.
 
 It might be down to the whiskey in our morning coffee, but we were in a very positive frame of mind and convinced a win was on the cards, after our deal with a Croatian devil.
 
