@@ -1,0 +1,20 @@
+---
+layout: null
+permalink: /search.json
+sitemap: false
+---
+{%- comment -%}
+  Every article, for the site search (_includes/search.html). Rebuilt each time the site publishes,
+  so articles added or edited in Pages CMS are searchable straight away.
+{%- endcomment -%}
+{%- assign sep = "" -%}
+[
+{%- for s in site.data.sections.sections -%}
+{%- assign docs = site[s.collection] -%}
+{%- for d in docs -%}
+{{ sep }}
+{"t":{{ d.title | jsonify }},"u":{{ d.url | jsonify }},"s":{{ s.name | jsonify }},"d":{{ d.date | date: "%-d %B %Y" | jsonify }},"k":{{ d.date | date: "%Y%m%d" | jsonify }},"h":{{ d.heading | default: "" | jsonify }},"x":{{ d.content | strip_html | normalize_whitespace | jsonify }}}
+{%- assign sep = "," -%}
+{%- endfor -%}
+{%- endfor %}
+]

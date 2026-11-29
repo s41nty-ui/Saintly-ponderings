@@ -1,0 +1,202 @@
+<!-- Site search: opened by any [data-search-open] button. Reads /search.json (built from every article). -->
+<style>
+  .hdr{gap:16px}
+  @media (min-width:900px){.hdr nav{margin-left:auto}}
+  @media (max-width:899px){.hdr .back-sm{margin-left:auto}}
+  .hdr-tools{display:flex;align-items:center;gap:2px}
+  .search-btn{display:grid;place-items:center;width:38px;height:38px;background:none;border:0;color:#fff;border-radius:999px;cursor:pointer;transition:transform .35s var(--spring),opacity .15s}
+  .search-btn:hover{background:rgba(255,255,255,.1);transform:scale(1.08)}
+  .search-btn:active{transform:scale(.92);opacity:.8}
+
+  .sp{position:fixed;inset:0;z-index:80;display:none}
+  .sp.is-on{display:block}
+  .sp-scrim{position:absolute;inset:0;background:rgba(36,20,21,.6);opacity:0;transition:opacity .25s ease-out}
+  .sp-sheet{position:relative;display:flex;flex-direction:column;max-height:100%;background:#fff;
+    box-shadow:0 2px 4px rgba(36,20,21,.12),0 24px 48px -16px rgba(36,20,21,.45);
+    opacity:0;transform:translateY(-16px);transition:transform .45s cubic-bezier(.16,1,.3,1),opacity .2s ease-out}
+  .sp.open .sp-scrim{opacity:1}
+  .sp.open .sp-sheet{opacity:1;transform:none}
+  @media (min-width:768px){.sp-sheet{max-height:min(78vh,760px)}}
+
+  .sp-bar{background:var(--dark);border-bottom:3px solid var(--red)}
+  .sp-bar .sp-in{display:flex;align-items:center;gap:12px;height:64px}
+  .sp-bar svg{flex:none;color:rgba(255,255,255,.55)}
+  .sp-input{flex:1;min-width:0;height:44px;background:none;border:0;outline:0;color:#fff;font:400 20px/1.2 "Barlow",Arial,sans-serif;caret-color:var(--red)}
+  .sp-input::placeholder{color:rgba(255,255,255,.45)}
+  .sp-input::-webkit-search-cancel-button{display:none}
+  .sp-bar:focus-within{border-bottom-color:var(--red-hover)}
+  .sp-close{flex:none;display:grid;place-items:center;width:38px;height:38px;background:none;border:0;color:#fff;border-radius:999px;cursor:pointer;transition:transform .35s var(--spring),opacity .15s}
+  .sp-close:hover{background:rgba(255,255,255,.1);transform:rotate(90deg)}
+  .sp-close:active{transform:scale(.9);opacity:.8}
+
+  .sp-in{width:100%;max-width:760px;margin:0 auto;padding:0 var(--gutter,15px)}
+  .sp-body{overflow-y:auto;overscroll-behavior:contain;padding:8px 0 20px}
+  .sp-status{margin:14px 0 6px;font-size:14px;line-height:1.6;color:var(--slate,#5e5e5e)}
+  .sp-list{list-style:none;margin:0;padding:0}
+  .sp-list li + li{border-top:1px solid var(--line)}
+  .sp-hit{display:block;padding:16px 12px;margin:0 -12px;border-radius:6px;color:var(--ink-soft);transition:transform .35s var(--spring),opacity .15s}
+  .sp-hit:hover{background:var(--grey-bg)}
+  .sp-hit:hover .sp-t{color:var(--red)}
+  .sp-hit:active{opacity:.7;transform:scale(.995)}
+  .sp-hit:focus-visible{outline-offset:-2px}
+  .sp-where{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px}
+  .sp-sec{color:var(--red-deep);font-weight:600}
+  .sp-date{color:#777}
+  .sp-t{display:block;margin:4px 0 6px;font-size:18px;font-weight:600;line-height:1.3;color:var(--ink)}
+  .sp-x{margin:0;font-size:15px;line-height:1.6}
+  .sp mark{background:rgba(245,1,17,.13);color:inherit;border-radius:2px;padding:0 1px}
+  body.sp-lock{overflow:hidden}
+  @media (prefers-reduced-motion:reduce){.sp-scrim,.sp-sheet{transition:none}}
+</style>
+
+<div class="sp" id="site-search" role="dialog" aria-modal="true" aria-label="Search articles" data-index="/search.json">
+  <div class="sp-scrim" data-search-close></div>
+  <div class="sp-sheet">
+    <div class="sp-bar">
+      <div class="sp-in">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        <input class="sp-input" type="search" placeholder="Search articles" aria-label="Search articles" autocomplete="off" spellcheck="false" enterkeyhint="search">
+        <button class="sp-close" type="button" aria-label="Close search" data-search-close>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="sp-body">
+      <div class="sp-in">
+        <p class="sp-status" aria-live="polite">Type a word or name to search every article.</p>
+        <ul class="sp-list"></ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var box = document.getElementById('site-search');
+  if (!box) return;
+  var input = box.querySelector('.sp-input'), list = box.querySelector('.sp-list'), status = box.querySelector('.sp-status');
+  var data = null, loading = null, opener = null, timer, closeTimer;
+  var HINT = 'Type a word or name to search every article.';
+
+  // lower case, no accents, straight apostrophes: "Białystok" ~ "bialystok", "don’t" ~ "don't"
+  function norm(s) { return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[‘’]/g, "'").replace(/ł/g, 'l'); }
+  // normalised text plus, for each of its characters, where it came from in the original
+  function prep(s) {
+    var n = '', map = [];
+    for (var i = 0; i < s.length; i++) { var c = norm(s[i]); for (var j = 0; j < c.length; j++) { n += c[j]; map.push(i); } }
+    return { n: n, map: map };
+  }
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function mark(s, terms) {
+    var p = prep(s), r = [];
+    terms.forEach(function (t) {
+      for (var i = p.n.indexOf(t); i > -1; i = p.n.indexOf(t, i + t.length)) r.push([p.map[i], p.map[i + t.length - 1] + 1]);
+    });
+    if (!r.length) return esc(s);
+    r.sort(function (a, b) { return a[0] - b[0]; });
+    var out = '', at = 0;
+    r.forEach(function (x) {
+      if (x[1] <= at) return;
+      var from = Math.max(x[0], at);
+      out += esc(s.slice(at, from)) + '<mark>' + esc(s.slice(from, x[1])) + '</mark>';
+      at = x[1];
+    });
+    return out + esc(s.slice(at));
+  }
+  function snippet(a, terms) {
+    var first = -1;
+    terms.forEach(function (t) { var i = a.px.n.indexOf(t); if (i > -1 && (first < 0 || i < first)) first = i; });
+    var x = a.x, start = 0;
+    if (first > -1) {
+      start = a.px.map[first];
+      start = start > 70 ? x.lastIndexOf(' ', start - 60) + 1 : 0;
+    }
+    var end = Math.min(x.length, start + 200);
+    if (end < x.length) end = Math.max(x.lastIndexOf(' ', end), start + 120);
+    return (start > 0 ? '…' : '') + mark(x.slice(start, end), terms) + (end < x.length ? '…' : '');
+  }
+
+  function load() {
+    if (loading) return loading;
+    loading = fetch(box.getAttribute('data-index')).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }).then(function (rows) {
+      data = rows.map(function (a) {
+        a.pt = norm(a.t); a.ph = norm(a.h || ''); a.px = prep(a.x); return a;
+      });
+      run();
+    }).catch(function () {
+      loading = null;
+      status.textContent = 'Search couldn’t load. Check your connection, then close and reopen search.';
+    });
+    return loading;
+  }
+
+  function run() {
+    var q = norm(input.value).trim(), terms = q ? q.split(/\s+/) : [];
+    list.innerHTML = '';
+    if (!terms.length) { status.textContent = HINT; return; }
+    if (!data) { status.textContent = 'Loading articles…'; return; }
+    var hits = [];
+    data.forEach(function (a) {
+      var score = 0;
+      for (var i = 0; i < terms.length; i++) {
+        var t = terms[i], inT = a.pt.indexOf(t) > -1, inH = a.ph.indexOf(t) > -1, inX = a.px.n.indexOf(t) > -1;
+        if (!inT && !inH && !inX) return;
+        score += (inT ? 10 : 0) + (inH ? 4 : 0) + (inX ? 1 : 0);
+      }
+      hits.push({ a: a, score: score });
+    });
+    hits.sort(function (p, q) { return q.score - p.score || (q.a.k > p.a.k ? 1 : q.a.k < p.a.k ? -1 : 0); });
+    status.textContent = hits.length
+      ? hits.length + (hits.length === 1 ? ' article' : ' articles') + ' found'
+      : 'No articles match “' + input.value.trim() + '”. Try a shorter word or check the spelling.';
+    list.innerHTML = hits.slice(0, 40).map(function (h) {
+      var a = h.a;
+      return '<li><a class="sp-hit" href="' + esc(a.u) + '">' +
+        '<span class="sp-where"><span class="sp-sec">' + esc(a.s) + '</span><span class="sp-date">' + esc(a.d) + '</span></span>' +
+        '<span class="sp-t">' + mark(a.t, terms) + '</span>' +
+        '<p class="sp-x">' + snippet(a, terms) + '</p></a></li>';
+    }).join('');
+  }
+
+  function open(btn) {
+    clearTimeout(closeTimer);
+    opener = btn || null;
+    box.classList.add('is-on');
+    document.body.classList.add('sp-lock');
+    requestAnimationFrame(function () { requestAnimationFrame(function () { box.classList.add('open'); }); });
+    input.focus();
+    input.select();
+    load();
+  }
+  function close() {
+    box.classList.remove('open');
+    document.body.classList.remove('sp-lock');
+    closeTimer = setTimeout(function () { box.classList.remove('is-on'); }, 300);
+    if (opener) opener.focus({ preventScroll: true });
+  }
+
+  document.querySelectorAll('[data-search-open]').forEach(function (b) {
+    b.addEventListener('click', function () { open(b); });
+    b.addEventListener('pointerenter', load, { once: true });   // start fetching before the click lands
+  });
+  box.querySelectorAll('[data-search-close]').forEach(function (b) { b.addEventListener('click', close); });
+  input.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(run, 80); });
+  document.addEventListener('keydown', function (e) {
+    var on = box.classList.contains('open');
+    if (e.key === 'Escape' && on) { e.preventDefault(); close(); return; }
+    // "/" opens search from anywhere on the page, unless typing in a field
+    if (e.key === '/' && !on && !/input|textarea|select/i.test(document.activeElement.tagName) && !document.activeElement.isContentEditable) {
+      e.preventDefault(); open(document.querySelector('[data-search-open]'));
+    }
+    // keep Tab inside the search while it is open
+    if (e.key === 'Tab' && on) {
+      var f = box.querySelectorAll('input, button, a[href]'), firstEl = f[0], lastEl = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === firstEl) { e.preventDefault(); lastEl.focus(); }
+      else if (!e.shiftKey && document.activeElement === lastEl) { e.preventDefault(); firstEl.focus(); }
+    }
+  });
+})();
+</script>

@@ -197,9 +197,14 @@
       {%- endfor %}
       <a href="#about">About</a>
     </nav>
-    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer" data-menu-open>
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-    </button>
+    <div class="hdr-tools">
+      <button class="search-btn" type="button" aria-label="Search articles" aria-haspopup="dialog" aria-controls="site-search" data-search-open>
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      </button>
+      <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer" data-menu-open>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
   </div>
 </header>
 
@@ -383,5 +388,6 @@
 </script>
 <script src="/assets/fit.js"></script>
 <script>SPWhenReady(SPLayoutRows);</script>
+{% include search.html %}
 </body>
 </html>

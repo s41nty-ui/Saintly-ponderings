@@ -108,6 +108,11 @@
       <a href="/#about">About</a>
     </nav>
     <a href="/#{{ s.id }}" class="back-sm">{{ s.all | escape }}</a>
+    <div class="hdr-tools">
+      <button class="search-btn" type="button" aria-label="Search articles" aria-haspopup="dialog" aria-controls="site-search" data-search-open>
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      </button>
+    </div>
   </div>
 </header>
 
@@ -141,5 +146,6 @@
 
 <script src="/assets/fit.js"></script>
 <script>SPWhenReady(SPLayoutArticle);</script>
+{% include search.html %}
 </body>
 </html>
