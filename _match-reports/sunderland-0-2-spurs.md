@@ -21,3 +21,5 @@ General consensus among our group is we played quite well and would have beaten 
 However optimism within the group is waning. Very worried about Enzo, dreading the next two fixtures.
 
 But you never know...
+
+![](/brand_assets/Screenshot_20261130_123341_Chrome.jpg)
