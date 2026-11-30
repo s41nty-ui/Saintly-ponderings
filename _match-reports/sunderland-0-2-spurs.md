@@ -12,7 +12,7 @@ image_position: 62% 30%
 ---
 The wheels are coming off a bit. Things are not going our way, unlike last season. 
 
-The game was lost after 10 minutes with the sending off. Ok, it was the correct decision but still didn't feel right. Meunier mistimes a tackle, free kick and yellow card, no complaints from either side, get on with the game. Then VAR intervene.
+The game was lost after 10 minutes with the sending off. Ok, it was the correct decision but still didn't feel right. Meunier mistimes a tackle, free kick and yellow card, no complaints from either side, get on with the game. Then VAR intervenes.
 
 We wouldn't be here if it weren't for VAR and I would have been OK if it had been a Spurs player, but still...
 
