@@ -61,6 +61,10 @@
   @media (min-width:768px){.panel{padding:24px 30px}}
   .panel .sec-title{margin:0 0 12px}
   .more{display:flex;justify-content:center;margin-top:24px}
+  /* Comments (Hyvor Talk): its own box under the article. Own heading class, because .panel .sec-title is hidden on desktop */
+  .comments{margin-top:16px}
+  .comments-h{margin:0 0 12px;font-weight:500;line-height:1.4;font-size:16px;color:var(--red)}
+  .comments hyvor-talk-comments{display:block;min-height:120px}
   /* Desktop: paragraphs already shown beside the photo on the homepage are skipped here (see fit.js) */
   @media (min-width:900px){.mobile-only,.head-text > .on-home{display:none}
     .panel .sec-title{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
@@ -130,6 +134,12 @@
         </div>
         <p class="meta mobile-only"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%-d %B %Y" }}</time></p>
       </div>
+{%- if site.hyvor_talk_id and site.hyvor_talk_id != "" %}
+      <section class="panel comments" aria-labelledby="comments-h">
+        <h2 class="comments-h" id="comments-h">Comments</h2>
+        <hyvor-talk-comments website-id="{{ site.hyvor_talk_id }}" page-id="{{ page.url }}" page-title="{{ page.title | escape }}" colors="light" loading="lazy"></hyvor-talk-comments>
+      </section>
+{%- endif %}
       <div class="more"><a href="/#{{ s.id }}" class="btn">{{ s.back | escape }}</a></div>
     </div>
   </article>
@@ -147,5 +157,8 @@
 <script src="/assets/fit.js"></script>
 <script>SPWhenReady(SPLayoutArticle);</script>
 {% include search.html %}
+{%- if site.hyvor_talk_id and site.hyvor_talk_id != "" %}
+<script async src="https://talk.hyvor.com/embed/embed.js" type="module"></script>
+{%- endif %}
 </body>
 </html>

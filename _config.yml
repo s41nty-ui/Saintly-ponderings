@@ -4,6 +4,10 @@
 
 title: Saintly Ponderings
 url: https://philipsaint.com
+
+# Hyvor Talk comments under every article. Paste the website ID from
+# https://talk.hyvor.com/console (Settings → Website). Leave empty to hide comments.
+hyvor_talk_id: "16938"
 markdown: kramdown
 kramdown:
   input: GFM
