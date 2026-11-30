@@ -13,11 +13,9 @@ It was cold! I was thinking of excuses to bunk off but Paul offered me a lift, s
 
 We then walked over the bridge into Sunderland to the pub. There was a very heavy police presence and a lot of horse poo. I’m not sure why (police, not poo), as we only spotted a few Polish fans.
 
-The crack in the pub was great. Some took early delivery of the superb Mackem in Milan(o) t-shirts. Big up to the design boys Big Andy, Dom & Dave.
+The crack in the pub was great. Some took early delivery of the superb Mackem in Milan(o) t-shirts. Big up to the design boys Big Andy, Dom &amp; Dave.
 
 ![](/brand_assets/Screenshot_20261128_121157_Drive-1.jpg)
-
-
 
 ![](/brand_assets/Screenshot_20261128_121212_Drive.jpg)
 
@@ -31,7 +29,7 @@ The first half was laboured and disjointed, but we had the better chances agains
 
 Angulo missed a really good chance from close range, which he will probably agonise over, and Fofana had a blistering shot that was pushed wide. Apart from that, the two wide men huffed and puffed throughout without really doing anything. Rigg was tidy, but I wanted to see a lot more, especially going forward.
 
-In the second half Rigg did charge forward with the ball and it resulted in a goal (T. Tutierov (47').
+In the second half Rigg did charge forward with the ball and it resulted in a goal.
 
 The crowd sighed with relief, then just 5 minutes later we gifted a goal from a dodgy Reinildo back pass.
 
@@ -44,3 +42,5 @@ For me Sadiki and Le Fee really stood out, and Roefs was in good form, as he had
 Anyway, more boos at the end which I just don't get. I don’t know who these people are, but they're not the sort of fan we need and I’d rather they stayed away.
 
 Despite not winning I enjoyed the evening, although bloody freezing. Bring on Tottingham.
+
+![](/brand_assets/Screenshot_20261130_134740_Chrome.jpg)
