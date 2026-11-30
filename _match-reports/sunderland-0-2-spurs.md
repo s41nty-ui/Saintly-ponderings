@@ -10,6 +10,8 @@ heading: VAR giveth and VAR taketh away
 text_image_size: Full width
 image_position: 62% 30%
 ---
+![](/brand_assets/Screenshot_20261130_134740_Chrome.jpg)
+
 The wheels are coming off a bit. Things are not going our way, unlike last season. 
 
 The game was lost after 10 minutes with the sending off. Ok, it was the correct decision but still didn't feel right. Meunier mistimes a tackle, free kick and yellow card, no complaints from either side, get on with the game. Then VAR intervenes.
