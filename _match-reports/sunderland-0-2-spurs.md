@@ -6,7 +6,7 @@ image: >-
   (1).jpg
 image_alt: Thomas Meunier red card
 image_fit: Fill the frame
-heading: VAR - it  Giveth and it Taketh Away
+heading: VAR giveth and VAR taketh away
 text_image_size: Full width
 image_position: 62% 30%
 ---
