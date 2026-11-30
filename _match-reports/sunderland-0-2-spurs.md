@@ -7,7 +7,7 @@ image: >-
 image_alt: Thomas Meunier red card
 image_fit: Fill the frame
 heading: VAR giveth and VAR taketh away
-text_image_size: Full width
+text_image_size: Half width
 image_position: 62% 30%
 ---
 The wheels are coming off a bit. Things are not going our way, unlike last season. 
