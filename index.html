@@ -188,8 +188,6 @@
   .imgs-third img{max-width:33.333%}
   /* Mobile: summaries live in the report box, so rows show only title, photo, heading and date */
   @media (max-width:899px){.row-text .row-body,.row-text p,.row > div > p{display:none}.row-text-h{margin:4px 0 0}}
-  /* Desktop: a row with no overflow text has nothing extra on its report page, so no arrow and no link */
-  @media (min-width:900px){.row.no-overflow{pointer-events:none;cursor:default}.row.no-overflow > svg{visibility:hidden}}
   /* Extra rows stay hidden until "All match reports" is pressed */
   .panel:not(.show-all) > .row-extra{display:none}
   .panel:not(.show-all) > .row:nth-last-child(1 of .row:not(.row-extra)){margin-bottom:0}

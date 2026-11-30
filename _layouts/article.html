@@ -67,7 +67,9 @@
   .comments hyvor-talk-comments{display:block;min-height:120px}
   /* Desktop: paragraphs already shown beside the photo on the homepage are skipped here (see fit.js) */
   @media (min-width:900px){.mobile-only,.head-text > .on-home{display:none}
-    .panel .sec-title{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+    .panel .sec-title{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    /* ...unless the whole article is already on the homepage: then the title is all this box shows, above the comments */
+    .panel.all-on-home .sec-title{position:static;width:auto;height:auto;margin:0;overflow:visible;clip:auto;white-space:normal}}
 
   /* Invisible copy of the homepage row layout, used only to measure what fits beside the photo */
   .fit-probe{position:absolute;left:0;top:0;width:100%;visibility:hidden;pointer-events:none;z-index:-1}
