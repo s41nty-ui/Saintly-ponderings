@@ -57,6 +57,10 @@
   .sec-title{margin:16px 0 20px;font-family:"Barlow",Arial,sans-serif;font-weight:500;line-height:1.4;font-size:16px;color:var(--red)}
   .head-text > *{margin:0 0 1.15rem;max-width:62ch;font-size:16px;line-height:1.6;color:var(--ink-soft)}
   .meta{margin:6px 0 0;font-size:13px;color:#777}
+  /* Links in the article text */
+  .head-text a{color:var(--red-deep);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;transition:opacity .15s}
+  .head-text a:hover{color:var(--red);text-decoration-thickness:2px}
+  .head-text a:active{opacity:.7}
   .panel{margin-top:20px;background:{% if s.grey %}#fff{% else %}var(--grey-bg){% endif %};padding:16px;border-radius:0}
   @media (min-width:768px){.panel{padding:24px 30px}}
   .panel .sec-title{margin:0 0 12px}
@@ -108,9 +112,9 @@
       <span>Saintly Ponderings</span>
     </a>
     <nav aria-label="Main">
-      {%- for x in site.data.sections.sections %}
+      {%- for x in site.data.sections.sections %}{%- if site[x.collection].size > 0 %}
       <a href="/#{{ x.id }}">{{ x.name | escape }}</a>
-      {%- endfor %}
+      {%- endif %}{%- endfor %}
       <a href="/#about">About</a>
     </nav>
     <a href="/#{{ s.id }}" class="back-sm">{{ s.all | escape }}</a>
