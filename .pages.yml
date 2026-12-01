@@ -285,6 +285,9 @@ content:
       - name: icon
         label: Logo beside the heading (optional)
         type: image
+      - name: icon_invert
+        label: "Logo is white on black (flip it to black on white, like the About logo)"
+        type: boolean
       - name: grey
         label: Grey background
         type: boolean

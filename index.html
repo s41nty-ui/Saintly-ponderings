@@ -159,6 +159,7 @@
   .sec-title--icon{display:flex;align-items:center;justify-content:center;gap:.3em}
   .sec-title--icon .kicker{width:2.4em;height:2.4em;flex:none;margin:-.5em 0}
   .sec-title--icon .kicker-img{width:auto;height:2.6em;mix-blend-mode:multiply}
+  .sec-title--icon .kicker-invert{filter:invert(1) brightness(1.05)}   /* white-on-black logos, e.g. the saint.jpg (same as About) */
   .panel{background:#fff;padding:16px;border-radius:0}
   @media (min-width:768px){.panel{padding:24px 30px}}
   .sec:not(.sec-grey) .panel{background:var(--grey-bg)}
@@ -323,7 +324,7 @@
   <section id="links" class="sec{% if L.grey %} sec-grey{% endif %}">
     <div class="wrap">
       <h2 class="sec-title{% if L.icon and L.icon != "" %} sec-title--icon{% endif %}">
-        {%- if L.icon and L.icon != "" %}<img class="kicker kicker-img" src="{{ L.icon | uri_escape }}" alt="" aria-hidden="true">{% endif %}
+        {%- if L.icon and L.icon != "" %}<img class="kicker kicker-img{% if L.icon_invert %} kicker-invert{% endif %}" src="{{ L.icon | uri_escape }}" alt="" aria-hidden="true">{% endif %}
         <span>{{ L.name | default: "Links" | escape }}</span>
       </h2>
       {%- if L.sub and L.sub != "" %}
