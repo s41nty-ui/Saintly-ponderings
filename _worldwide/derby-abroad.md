@@ -20,7 +20,7 @@ A majority requires 61 of the Knesset’s 120 seats, so we have an impasse.
 
 Eisenkot refuses to work under Netanyahu so a coalition between them that would take control is out of the question.
 
-[Israeli leadership rivals discuss differences but no more talks planned, reports say - BBC News](https://www.bbc.co.uk/news/articles/c862pnqlx73wo)
+ggg [Israeli leadership rivals discuss differences but no more talks planned, reports say - BBC News](https://www.bbc.co.uk/news/articles/c862pnqlx73wo)
 
 However, to form a government Eisenkot would nee to deal with with Arab parties, or the ultra-Orthodox parties. 
 
