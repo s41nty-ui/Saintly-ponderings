@@ -1,6 +1,6 @@
-# The "Links" section at the end of the homepage: people and websites I like.
-# Edited in Pages CMS under "Links (homepage list)". The section is hidden while the list is empty.
-name: Links
+# The "Favourites" section at the end of the homepage: people and websites I like.
+# Edited in Pages CMS under "Favourites (homepage list)". The section is hidden while the list is empty.
+name: Favourites
 sub: "People and websites I like"
 icon: ""
 grey: true

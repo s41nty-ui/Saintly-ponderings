@@ -271,7 +271,7 @@ content:
             readonly: true
 
   - name: links
-    label: "Links (homepage list)"
+    label: "Favourites (homepage list)"
     type: file
     path: _data/links.yml
     fields:
