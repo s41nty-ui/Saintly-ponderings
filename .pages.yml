@@ -269,3 +269,40 @@ content:
             label: "Technical: link name (don't change)"
             type: string
             readonly: true
+
+  - name: links
+    label: "Links (homepage list)"
+    type: file
+    path: _data/links.yml
+    fields:
+      - name: name
+        label: Heading
+        type: string
+        required: true
+      - name: sub
+        label: Subheading (optional)
+        type: string
+      - name: icon
+        label: Logo beside the heading (optional)
+        type: image
+      - name: grey
+        label: Grey background
+        type: boolean
+      - name: links
+        label: Links
+        description: "Shown in this order: drag to reorder. Each one opens the other website in a new tab. The section is hidden while this list is empty."
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Link text
+            type: string
+            required: true
+          - name: url
+            label: Web address
+            description: "The full address, starting https://"
+            type: string
+            required: true
+          - name: note
+            label: Short note (optional)
+            type: string

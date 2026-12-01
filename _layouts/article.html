@@ -115,6 +115,9 @@
       {%- for x in site.data.sections.sections %}{%- if site[x.collection].size > 0 %}
       <a href="/#{{ x.id }}">{{ x.name | escape }}</a>
       {%- endif %}{%- endfor %}
+      {%- if site.data.links.links.size > 0 %}
+      <a href="/#links">{{ site.data.links.name | default: "Links" | escape }}</a>
+      {%- endif %}
       <a href="/#about">About</a>
     </nav>
     <a href="/#{{ s.id }}" class="back-sm">{{ s.all | escape }}</a>

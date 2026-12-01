@@ -185,6 +185,24 @@
   .row-text p{margin:0 0 .9em;font-size:15px;line-height:1.6}
   .row-text p:last-of-type{margin-bottom:0}
   .row-body > .cut{display:none}
+  /* Links section: one framed box listing people and websites; each entry opens the other site */
+  .linkbox{list-style:none;margin:0 auto;padding:6px 0;max-width:760px;background:#fff;border-top:4px solid var(--red);border-radius:12px;
+    box-shadow:0 1px 2px rgba(36,20,21,.08),0 12px 32px -12px rgba(36,20,21,.28),0 30px 60px -30px rgba(181,0,12,.18)}
+  .linkbox li + li{border-top:1px solid var(--line)}
+  .lb-item{display:flex;align-items:center;gap:18px;padding:18px 22px;color:var(--ink);border-radius:8px;transition:transform .35s var(--spring),opacity .15s}
+  .lb-item:hover{background:var(--grey-bg)}
+  .lb-item:hover .lb-title{color:var(--red)}
+  .lb-item:hover .lb-go{transform:translate(3px,-3px)}
+  .lb-item:active{opacity:.75;transform:scale(.99)}
+  .lb-item:focus-visible{outline-offset:-2px}
+  .lb-mono{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--dark);color:#fff;
+    font:800 26px/1 "Big Shoulders Display",Impact,sans-serif;box-shadow:inset 0 0 0 3px var(--red)}
+  .lb-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .lb-title{font-size:clamp(17px,1.8vw,21px);font-weight:500;line-height:1.3}
+  .lb-note{font-size:14px;line-height:1.5;color:var(--ink-soft)}
+  .lb-site{font-size:13px;color:var(--red-deep)}
+  .lb-go{flex:none;color:var(--red);transition:transform .35s var(--spring)}
+  @media (max-width:520px){.lb-item{gap:14px;padding:16px}.lb-mono{width:44px;height:44px;font-size:22px}}
   /* Links in article text: plain underlined text here (the whole row is already a link), clickable on the article page */
   .row-body .in-link{text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(0,0,0,.35)}
   /* "Size of pictures in the text" (Pages CMS): shrink and centre pictures inside the article text */
@@ -237,6 +255,9 @@
       {%- for x in site.data.sections.sections %}{%- if site[x.collection].size > 0 %}
       <a href="#{{ x.id }}">{{ x.name | escape }}</a>
       {%- endif %}{%- endfor %}
+      {%- if site.data.links.links.size > 0 %}
+      <a href="#links">{{ site.data.links.name | default: "Links" | escape }}</a>
+      {%- endif %}
       <a href="#about">About</a>
     </nav>
     <div class="hdr-tools">
@@ -255,6 +276,9 @@
     {%- for x in site.data.sections.sections %}{%- if site[x.collection].size > 0 %}
     <a href="#{{ x.id }}">{{ x.name | escape }}</a>
     {%- endif %}{%- endfor %}
+    {%- if site.data.links.links.size > 0 %}
+    <a href="#links">{{ site.data.links.name | default: "Links" | escape }}</a>
+    {%- endif %}
     <a href="#about">About</a>
   </div>
 </div>
@@ -293,6 +317,32 @@
   </section>
 {%- endif %}{% endfor %}
 
+{%- comment %} Links: a list of other websites, edited in Pages CMS as _data/links.yml. Hidden while empty. {% endcomment %}
+{%- assign L = site.data.links %}
+{%- if L.links.size > 0 %}
+  <section id="links" class="sec{% if L.grey %} sec-grey{% endif %}">
+    <div class="wrap">
+      <h2 class="sec-title{% if L.icon and L.icon != "" %} sec-title--icon{% endif %}">
+        {%- if L.icon and L.icon != "" %}<img class="kicker kicker-img" src="{{ L.icon | uri_escape }}" alt="" aria-hidden="true">{% endif %}
+        <span>{{ L.name | default: "Links" | escape }}</span>
+      </h2>
+      {%- if L.sub and L.sub != "" %}
+      <p class="sec-sub">{{ L.sub | escape }}</p>
+      {%- endif %}
+      <ul class="linkbox">
+        {%- for l in L.links %}
+        {%- assign parts = l.url | split: "/" %}{% assign site_name = parts[2] | remove_first: "www." %}
+        <li><a href="{{ l.url | escape }}" class="lb-item" target="_blank" rel="noopener">
+          <span class="lb-mono" aria-hidden="true">{{ site_name | slice: 0 | upcase | escape }}</span>
+          <span class="lb-text"><span class="lb-title">{{ l.title | escape }}</span>{% if l.note and l.note != "" %}<span class="lb-note">{{ l.note | escape }}</span>{% endif %}<span class="lb-site">{{ site_name | escape }}<span class="sr-only"> (opens in a new tab)</span></span></span>
+          <svg class="lb-go" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a></li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </section>
+{%- endif %}
+
   <section class="sec">
     <div class="wrap">
       <div class="cover">
@@ -324,7 +374,7 @@
       <span style="font-family:'Big Shoulders Display',Impact,sans-serif;font-size:24px;font-weight:800;color:#fff">Saintly Ponderings</span>
     </a>
     <p style="margin:20px 0 0">&copy; 2026 Saintly Ponderings. All rights reserved.</p>
-    <p class="links" style="margin:6px 0 0">{%- for x in site.data.sections.sections %}{%- if site[x.collection].size > 0 %}<a href="#{{ x.id }}">{{ x.name | escape }}</a><span style="margin:0 10px;color:#bbb">|</span>{%- endif %}{%- endfor %}<a href="#about">About</a></p>
+    <p class="links" style="margin:6px 0 0">{%- for x in site.data.sections.sections %}{%- if site[x.collection].size > 0 %}<a href="#{{ x.id }}">{{ x.name | escape }}</a><span style="margin:0 10px;color:#bbb">|</span>{%- endif %}{%- endfor %}{%- if site.data.links.links.size > 0 %}<a href="#links">{{ site.data.links.name | default: "Links" | escape }}</a><span style="margin:0 10px;color:#bbb">|</span>{%- endif %}<a href="#about">About</a></p>
     <p style="margin:10px 0 0"><a href="https://philipsaint.com/" style="color:var(--red)">philipsaint.com</a></p>
   </div>
 </footer>
@@ -341,6 +391,9 @@
     {%- for x in site.data.sections.sections %}{%- if site[x.collection].size > 0 %}
     <a href="#{{ x.id }}" data-menu-close>{{ x.name | escape }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
     {%- endif %}{%- endfor %}
+    {%- if site.data.links.links.size > 0 %}
+    <a href="#links" data-menu-close>{{ site.data.links.name | default: "Links" | escape }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
+    {%- endif %}
     <a href="#about" data-menu-close>About<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
   </nav>
   <div class="drawer-foot">philipsaint.com</div>

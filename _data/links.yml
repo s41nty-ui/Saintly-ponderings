@@ -1,0 +1,10 @@
+# The "Links" section at the end of the homepage: people and websites I like.
+# Edited in Pages CMS under "Links (homepage list)". The section is hidden while the list is empty.
+name: Links
+sub: "People and websites I like"
+icon: ""
+grey: true
+links:
+  - title: "Dr John Saint"
+    url: "https://johnsaint.com"
+    note: "Assistant Professor, researcher and data analytics educator in London"
