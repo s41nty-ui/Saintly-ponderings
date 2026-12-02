@@ -1,5 +1,5 @@
 ---
-title: Should there be a Wealth Tax for the Super Rich?
+title: Wealth Tax for the Super Rich?
 date: 2026-11-08
 image: /brand_assets/tax-the-rich.jpg
 image_alt: >-
