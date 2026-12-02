@@ -319,3 +319,26 @@ content:
           - name: note
             label: Short note (optional)
             type: string
+
+  - name: about
+    label: "About"
+    type: file
+    path: _data/about.yml
+    fields:
+      - name: heading
+        label: Heading
+        type: string
+        required: true
+      - name: text
+        label: Text
+        description: "Leave an empty line between paragraphs. For a link, type [words](https://address)."
+        type: text
+      - name: photo
+        label: Photo below the text (optional)
+        type: image
+      - name: photo_alt
+        label: Photo description (for screen readers and Google)
+        type: string
+      - name: caption
+        label: Caption under the photo (optional)
+        type: string

@@ -164,6 +164,9 @@
   .about{display:grid;gap:20px}
   @media (min-width:900px){.about{grid-template-columns:.8fr 1.2fr;gap:60px}}
   .about p{margin:0 0 1.15rem;max-width:62ch;font-size:16px;line-height:1.6}
+  .about p a{color:var(--red-deep);text-decoration:underline;text-underline-offset:3px;transition:opacity .15s}
+  .about p a:hover{color:var(--red)}
+  .about p a:active{opacity:.7}
   .about-h{display:flex;align-items:center;gap:.5em}
   .about-photo{margin-top:24px}
   @media (min-width:900px){.about-photo{margin-top:40px}}
@@ -275,22 +278,27 @@
   </section>
 {%- endif %}
 
+{%- comment %} About: edited in Pages CMS (_data/about.yml) {% endcomment %}
+{%- assign ab = site.data.about %}
   <section id="about" class="sec">
     <div class="wrap about">
-      <h2 class="h-med about-h" style="font-size:clamp(24px,2.6vw,35px)"><img class="about-saint" src="brand_assets/the%20saint.jpg" alt="" aria-hidden="true"><span>About Saintly Ponderings</span></h2>
+      <h2 class="h-med about-h" style="font-size:clamp(24px,2.6vw,35px)"><img class="about-saint" src="brand_assets/the%20saint.jpg" alt="" aria-hidden="true"><span>{{ ab.heading | escape }}</span></h2>
       <div>
-        <p>My brother gave me this domain as a present, hoping I might stop watching TV, build this site, put stuff down and stop bending his ear. Let’s see.</p>
-        <p>It’s like a blog, I suppose, and will develop.</p>
+        {{ ab.text | markdownify }}
       </div>
     </div>
+    {%- if ab.photo and ab.photo != "" %}
     <div class="wrap about-photo">
       <div class="cover">
-        <img src="brand_assets/solpic.jpg" alt="A supporter with arms outstretched in front of a packed stadium">
+        <img src="{{ ab.photo | uri_escape }}" alt="{{ ab.photo_alt | escape }}">
         <div class="ov2"></div>
         <div class="ov1"></div>
       </div>
-      <p class="h-med" style="margin-top:20px;text-align:center">Wise men say only fools rush in&nbsp;...</p>
+      {%- if ab.caption and ab.caption != "" %}
+      <p class="h-med" style="margin-top:20px;text-align:center">{{ ab.caption | escape }}</p>
+      {%- endif %}
     </div>
+    {%- endif %}
   </section>
 
 </main>
