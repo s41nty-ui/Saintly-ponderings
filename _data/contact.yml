@@ -1,6 +1,5 @@
-# The Contact page (/contact/). Edited in Pages CMS under "Contact".
 name: Contact
-sub: "Get in touch"
-icon: "/brand_assets/contact-phone.png"
+sub: Get in touch
+icon: /brand_assets/contact-phone.png
 grey: true
-privacy: "Your details are only used to reply to you. The form is delivered by Web3Forms."
+privacy: "Your details are only used to reply to you. "
