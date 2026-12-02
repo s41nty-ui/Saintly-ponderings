@@ -126,6 +126,9 @@
   /* Matrix Code: binary rain on a canvas behind the hero; see the script at the end of the page */
   .matrix-code{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:var(--dark)}
   .matrix-code canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+  /* dim the rain behind the headline and the figure, so white on white stays readable */
+  .matrix-code::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 42% 46% at 24% 54%,rgba(36,20,21,.88) 35%,transparent 100%),radial-gradient(ellipse 24% 50% at 79% 55%,rgba(36,20,21,.88) 35%,transparent 100%)}
+  @media (max-width:899px){.matrix-code::after{background:radial-gradient(ellipse 90% 62% at 50% 52%,rgba(36,20,21,.86) 45%,transparent 100%)}}
   .hero-grid{position:relative;z-index:1;display:grid;gap:40px;padding-top:64px;align-items:center}
   @media (min-width:900px){.hero-grid{grid-template-columns:1.15fr .85fr;gap:64px;padding-top:104px}}
   .hero h1{margin:0;font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:.95;font-size:clamp(3.4rem,10vw,7.6rem);color:#fff}
@@ -356,49 +359,81 @@
       if (e.key === 'Escape' && body.classList.contains('menu-open')) setOpen(false);
     });
   })();
-  // Matrix Code (plain-JS port of the React component): binary rain falling behind the hero.
-  // Confined to the hero (the original filled the whole window), crisp on high-DPI screens,
-  // paused off screen, and a single still frame for people who prefer reduced motion.
+  // Binary rain behind the hero, in Sunderland's red, white and black.
+  // The screen is never cleared: each digit stays where it landed and fades by 1% every 1/20 second
+  // (brightness is kept per digit, because repeated 1% fades of a canvas stall and leave smears).
+  // Confined to the hero, crisp on high-DPI screens, paused off screen, still for reduced motion.
   (function () {
     var root = document.querySelector('.matrix-code');
     if (!root) return;
     var canvas = root.querySelector('canvas'), ctx = canvas.getContext('2d');
     if (!ctx) return;
-    var fontSize = 20, color = '#f50111', characters = '01', fadeOpacity = 0.1, speed = 1;
-    var fade = 'rgba(36, 20, 21, ' + fadeOpacity + ')';   // the site's dark #241415
-    var chars = characters.split(''), drops = [], W = 0, H = 0, timer = null, visible = true;
+    var ROW = 20, FALL_MS = 80, FADE_MS = 50, FADE = 0.01;
+    var BAND_COLS = 5;      // columns in one colour band, as near as the width allows
+    var REPEAT = true;      // true: red/white/black bands repeat across; false: one wide band of each
+    var COLOURS = ['#f50111', '#ffffff', '#000000'];
     var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var W = 0, H = 0, ratio = 1, cols = 0, rows = 0, perBand = 1, cellW = ROW;
+    var drops = [], digit = [], level = [], glyphs = [], timer = null, visible = true, last = 0, fallDue = 0, fadeDue = 0;
 
-    function resize() {
-      var b = root.getBoundingClientRect(), ratio = Math.min(window.devicePixelRatio || 1, 2);
-      W = Math.max(1, b.width); H = Math.max(1, b.height);
-      canvas.width = Math.round(W * ratio); canvas.height = Math.round(H * ratio);
-      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      ctx.fillStyle = '#241415'; ctx.fillRect(0, 0, W, H);
-      var count = Math.floor(W / fontSize), old = drops;
-      drops = [];
-      for (var i = 0; i < count; i++) drops[i] = i < old.length ? old[i] : Math.random() * -100;
+    function makeGlyphs() {
+      glyphs = COLOURS.map(function (colour, n) {
+        return ['0', '1'].map(function (ch) {
+          var c = document.createElement('canvas'), g = c.getContext('2d');
+          c.width = Math.ceil(cellW * ratio); c.height = Math.ceil(ROW * ratio);
+          g.scale(ratio, ratio); g.font = 'bold 20px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
+          // black digits need a thin pale edge to show on the dark background
+          if (n === 2) { g.lineWidth = 2; g.lineJoin = 'round'; g.strokeStyle = 'rgba(255,255,255,.42)'; g.strokeText(ch, cellW / 2, ROW / 2 + 1); }
+          g.fillStyle = colour; g.fillText(ch, cellW / 2, ROW / 2 + 1);
+          return c;
+        });
+      });
     }
-    function draw() {
-      ctx.fillStyle = fade; ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = color; ctx.font = fontSize + 'px monospace';
-      for (var i = 0; i < drops.length; i++) {
-        ctx.fillText(chars[Math.floor(Math.random() * chars.length)], i * fontSize, drops[i] * fontSize);
-        if (drops[i] * fontSize > H && Math.random() > 0.975) drops[i] = 0;
-        drops[i] += speed;
+    function resize() {
+      var b = root.getBoundingClientRect();
+      W = Math.max(1, b.width); H = Math.max(1, b.height);
+      ratio = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(W * ratio); canvas.height = Math.round(H * ratio);
+      // whole bands only, every band the same number of columns, columns stretched to fill the width exactly
+      var bands = REPEAT ? 3 * Math.max(1, Math.round(W / ROW / (BAND_COLS * 3))) : 3;
+      perBand = Math.max(1, Math.round(W / ROW / bands));
+      cols = bands * perBand; cellW = W / cols; rows = Math.ceil(H / ROW);
+      for (var c = 0; c < cols; c++) {
+        if (drops[c] === undefined) drops[c] = -Math.floor(Math.random() * 100);
+        digit[c] = digit[c] || []; level[c] = level[c] || [];
+      }
+      makeGlyphs(); paint();
+    }
+    function fall() {
+      for (var c = 0; c < cols; c++) {
+        var r = drops[c]++;
+        if (r >= 0 && r < rows) { digit[c][r] = Math.random() < 0.5 ? 0 : 1; level[c][r] = 1; }
+        else if (r >= rows && Math.random() > 0.975) drops[c] = 0;
       }
     }
-    function start() { if (timer || reduced || !visible || document.hidden) return; timer = setInterval(draw, 33 / speed); }
-    function stop() { if (!timer) return; clearInterval(timer); timer = null; }
-    function stillFrame() {
-      // run the rain forward invisibly so the still frame shows streams mid-fall
-      for (var i = 0; i < drops.length; i++) drops[i] = Math.random() * (H / fontSize) * 0.6;
-      for (var n = 0; n < 40; n++) draw();
+    function fade() {
+      for (var c = 0; c < cols; c++) for (var r = 0; r < rows; r++) if (level[c][r] > 0) level[c][r] = Math.max(0, level[c][r] - FADE);
     }
+    function paint() {
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
+      ctx.fillStyle = '#241415'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      for (var c = 0; c < cols; c++) {
+        var set = glyphs[Math.floor(c / perBand) % 3], x = Math.round(c * cellW * ratio);
+        for (var r = 0; r < rows; r++) if (level[c][r] > 0) { ctx.globalAlpha = level[c][r]; ctx.drawImage(set[digit[c][r]], x, Math.round(r * ROW * ratio)); }
+      }
+    }
+    function advance(ms) {
+      for (fallDue += ms; fallDue >= FALL_MS; fallDue -= FALL_MS) fall();
+      for (fadeDue += ms; fadeDue >= FADE_MS; fadeDue -= FADE_MS) fade();
+    }
+    function tick() { var now = performance.now(); advance(Math.min(now - last, 200)); last = now; paint(); }
+    function start() { if (timer || reduced || !visible || document.hidden) return; last = performance.now(); timer = setInterval(tick, 33); }
+    function stop() { if (!timer) return; clearInterval(timer); timer = null; }
+    function stillFrame() { for (var n = 0; n < 300; n++) advance(50); paint(); }
 
     resize();
     if (reduced) stillFrame(); else start();
-    if ('ResizeObserver' in window) new ResizeObserver(function () { resize(); if (reduced) stillFrame(); }).observe(root);
+    if ('ResizeObserver' in window) new ResizeObserver(function () { resize(); }).observe(root);
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = !!(es[0] && es[0].isIntersecting); if (visible) start(); else stop(); }).observe(root);
     document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
   })();
