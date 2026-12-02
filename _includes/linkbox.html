@@ -2,9 +2,9 @@
 {%- assign L = site.data.links %}
       <ul class="linkbox">
         {%- for l in L.links %}
-        {%- assign parts = l.url | split: "/" %}{% assign site_name = parts[2] | remove_first: "www." %}
+        {%- assign parts = l.url | split: "/" %}{% assign site_name = parts[2] | remove_first: "www." %}{% assign ring = "" %}{% if l.ring and l.ring != "" and l.ring != "Red" %}{% assign ring = l.ring | downcase | prepend: " lb-ring-" %}{% endif %}
         <li><a href="{{ l.url | escape }}" class="lb-item" target="_blank" rel="noopener">
-          {%- if l.image and l.image != "" %}<img class="lb-mono lb-pic{% if l.ring == "Black" %} lb-ring-black{% endif %}" src="{{ l.image | uri_escape }}" alt="" aria-hidden="true" loading="lazy">{% else %}<span class="lb-mono" aria-hidden="true">{{ site_name | slice: 0 | upcase | escape }}</span>{% endif %}
+          {%- if l.image and l.image != "" %}<img class="lb-mono lb-pic{{ ring }}" src="{{ l.image | uri_escape }}" alt="" aria-hidden="true" loading="lazy">{% else %}<span class="lb-mono{{ ring }}" aria-hidden="true">{{ site_name | slice: 0 | upcase | escape }}</span>{% endif %}
           <span class="lb-text"><span class="lb-title">{{ l.title | escape }}</span>{% if l.note and l.note != "" %}<span class="lb-note">{{ l.note | escape }}</span>{% endif %}<span class="lb-site">{{ site_name | escape }}<span class="sr-only"> (opens in a new tab)</span></span></span>
           <svg class="lb-go" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
         </a></li>
