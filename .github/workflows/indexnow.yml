@@ -1,4 +1,6 @@
 # After an article is added or edited (e.g. through Pages CMS), tell search engines via IndexNow.
+# Each changed article also announces its section page (e.g. /match-reports/), which lists it;
+# a change to the Favourites list announces /favourites/.
 # Waits for GitHub Pages to publish first, so crawlers see the new version.
 name: IndexNow
 
@@ -10,6 +12,7 @@ on:
       - "_news-politics/**"
       - "_worldwide/**"
       - "_musings/**"
+      - "_data/links.yml"
       - "index.html"
 
 concurrency:
@@ -32,10 +35,15 @@ jobs:
         run: |
           if git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then range="$BEFORE..$AFTER"; else range="$AFTER~1..$AFTER"; fi
           urls="https://philipsaint.com/"
-          for f in $(git diff --name-only --diff-filter=AM "$range" -- '_match-reports/*.md' '_news-politics/*.md' '_worldwide/*.md' '_musings/*.md'); do
+          # added, edited or moved/renamed articles (a moved article keeps its new address)
+          for f in $(git diff --name-only --diff-filter=AMR "$range" -- '_match-reports/*.md' '_news-politics/*.md' '_worldwide/*.md' '_musings/*.md'); do
             section=$(dirname "$f" | sed 's#^_##'); name=$(basename "$f" .md)
-            urls="$urls https://philipsaint.com/$section/$name.html"
+            urls="$urls https://philipsaint.com/$section/$name.html https://philipsaint.com/$section/"
           done
+          # Favourites list changed: its page
+          if [ -n "$(git diff --name-only "$range" -- '_data/links.yml')" ]; then urls="$urls https://philipsaint.com/favourites/"; fi
+          # each address once
+          urls=$(printf '%s\n' $urls | awk '!seen[$0]++' | paste -sd' ' -)
           echo "list=$urls" >> "$GITHUB_OUTPUT"
           echo "Pages to notify: $urls"
 
