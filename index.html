@@ -362,7 +362,7 @@
     });
   })();
   // Binary rain behind the hero, in Sunderland's red, white and black.
-  // The screen is never cleared: each digit stays where it landed and fades by 1% every 1/20 second
+  // The screen is never cleared: each digit stays where it landed and fades by 1% every 1/20 second (red by 0.5%)
   // (brightness is kept per digit, because repeated 1% fades of a canvas stall and leave smears).
   // Confined to the hero, crisp on high-DPI screens, paused off screen, still for reduced motion.
   (function () {
@@ -370,7 +370,7 @@
     if (!root) return;
     var canvas = root.querySelector('canvas'), ctx = canvas.getContext('2d');
     if (!ctx) return;
-    var ROW = 20, FALL_MS = 80, FADE_MS = 50, FADE = 0.01;
+    var ROW = 20, FALL_MS = 80, FADE_MS = 50, FADE = [0.005, 0.01, 0.01];   // fade per step: red, white, black (red lasts twice as long)
     var BAND_COLS = 5;      // columns in one colour band, as near as the width allows
     var REPEAT = true;      // true: red/white/black bands repeat across; false: one wide band of each
     var COLOURS = ['#f50111', '#ffffff', '#000000'];
@@ -417,7 +417,10 @@
       }
     }
     function fade() {
-      for (var c = 0; c < cols; c++) for (var r = 0; r < rows; r++) if (level[c][r] > 0) level[c][r] = Math.max(0, level[c][r] - FADE);
+      for (var c = 0; c < cols; c++) {
+        var f = FADE[(Math.floor(c / perBand) + shift) % 3];
+        for (var r = 0; r < rows; r++) if (level[c][r] > 0) level[c][r] = Math.max(0, level[c][r] - f);
+      }
     }
     function paint() {
       ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
