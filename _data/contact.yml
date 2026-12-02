@@ -1,0 +1,6 @@
+# The Contact page (/contact/). Edited in Pages CMS under "Contact".
+name: Contact
+sub: "Get in touch"
+icon: "/brand_assets/Megaphone Stick Figure with Scarf.png"
+grey: true
+privacy: "Your details are only used to reply to you. The form is delivered by Web3Forms."

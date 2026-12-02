@@ -201,6 +201,7 @@
       <a href="/favourites/">{{ site.data.links.name | default: "Links" | escape }}</a>
       {%- endif %}
       <a href="#about">About</a>
+      {%- if site.web3forms_key != "" %}<a href="/contact/">Contact</a>{%- endif %}
     </nav>
     <div class="hdr-tools">
       <button class="search-btn" type="button" aria-label="Search articles" aria-haspopup="dialog" aria-controls="site-search" data-search-open>
@@ -222,6 +223,7 @@
     <a href="/favourites/">{{ site.data.links.name | default: "Links" | escape }}</a>
     {%- endif %}
     <a href="#about">About</a>
+    {%- if site.web3forms_key != "" %}<a href="/contact/">Contact</a>{%- endif %}
   </div>
 </div>
 
@@ -310,7 +312,7 @@
       <span style="font-family:'Big Shoulders Display',Impact,sans-serif;font-size:24px;font-weight:800;color:#fff">Saintly Ponderings</span>
     </a>
     <p style="margin:20px 0 0">&copy; 2026 Saintly Ponderings. All rights reserved.</p>
-    <p class="links" style="margin:6px 0 0">{%- for x in site.data.sections.sections %}{%- if site[x.collection].size > 0 %}<a href="/{{ x.collection }}/">{{ x.name | escape }}</a><span style="margin:0 10px;color:#bbb">|</span>{%- endif %}{%- endfor %}{%- if site.data.links.links.size > 0 %}<a href="/favourites/">{{ site.data.links.name | default: "Links" | escape }}</a><span style="margin:0 10px;color:#bbb">|</span>{%- endif %}<a href="#about">About</a></p>
+    <p class="links" style="margin:6px 0 0">{%- for x in site.data.sections.sections %}{%- if site[x.collection].size > 0 %}<a href="/{{ x.collection }}/">{{ x.name | escape }}</a><span style="margin:0 10px;color:#bbb">|</span>{%- endif %}{%- endfor %}{%- if site.data.links.links.size > 0 %}<a href="/favourites/">{{ site.data.links.name | default: "Links" | escape }}</a><span style="margin:0 10px;color:#bbb">|</span>{%- endif %}<a href="#about">About</a>{%- if site.web3forms_key != "" %}<span style="margin:0 10px;color:#bbb">|</span><a href="/contact/">Contact</a>{%- endif %}</p>
     <p style="margin:10px 0 0"><a href="https://philipsaint.com/" style="color:var(--red)">philipsaint.com</a></p>
   </div>
 </footer>
@@ -331,6 +333,7 @@
     <a href="/favourites/" data-menu-close>{{ site.data.links.name | default: "Links" | escape }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
     {%- endif %}
     <a href="#about" data-menu-close>About<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
+    {%- if site.web3forms_key != "" %}<a href="/contact/" data-menu-close>Contact<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>{%- endif %}
   </nav>
   <div class="drawer-foot">philipsaint.com</div>
 </aside>

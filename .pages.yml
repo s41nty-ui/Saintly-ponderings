@@ -342,3 +342,25 @@ content:
       - name: caption
         label: Caption under the photo (optional)
         type: string
+
+  - name: contact
+    label: "Contact"
+    type: file
+    path: _data/contact.yml
+    fields:
+      - name: name
+        label: Heading
+        type: string
+        required: true
+      - name: sub
+        label: Subheading (optional)
+        type: string
+      - name: icon
+        label: Logo beside the heading (optional)
+        type: image
+      - name: grey
+        label: Grey background
+        type: boolean
+      - name: privacy
+        label: Privacy note under the form
+        type: text

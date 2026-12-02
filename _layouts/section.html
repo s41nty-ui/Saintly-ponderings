@@ -5,7 +5,9 @@
   Rows and headings share their styles with the homepage (_includes/section-rows.css).
 {% endcomment %}
 {%- comment %} /favourites/ also uses this layout (page.favourites: true): its heading comes from _data/links.yml {% endcomment %}
-{%- if page.favourites -%}
+{%- if page.contact -%}
+  {%- assign s = site.data.contact -%}
+{%- elsif page.favourites -%}
   {%- assign s = site.data.links -%}
 {%- else -%}
   {%- assign s = site.data.sections.sections | where: "collection", page.section | first -%}
@@ -16,7 +18,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ s.name | escape }} | Saintly Ponderings</title>
-<meta name="description" content="{% if s.sub and s.sub != '' %}{{ s.sub | escape }}. {% endif %}{% if page.favourites %}Links to people and websites Philip Saint likes.{% else %}Every {{ s.name | escape }} article on Saintly Ponderings, Philip Saint's blog.{% endif %}">
+<meta name="description" content="{% if s.sub and s.sub != '' %}{{ s.sub | escape }}. {% endif %}{% if page.contact %}Send Philip Saint a message.{% elsif page.favourites %}Links to people and websites Philip Saint likes.{% else %}Every {{ s.name | escape }} article on Saintly Ponderings, Philip Saint's blog.{% endif %}">
 <link rel="canonical" href="https://philipsaint.com{{ page.url }}">
 <link rel="icon" type="image/png" href="/brand_assets/psaint_logo.png">
 <meta property="og:type" content="website">
@@ -62,6 +64,7 @@
 
 {% include section-rows.css %}
 {% include linkbox.css %}
+{% if page.contact %}{% include contact-form.css %}{% endif %}
   .sec-page h1.sec-title{font-size:clamp(26px,3.4vw,44px)}
   /* bigger title than the homepage, so keep the picture at homepage size and give the subheading room */
   .sec-page .sec-title--icon .kicker-img{height:2.1em}
@@ -94,6 +97,7 @@
       <a href="/favourites/"{% if page.favourites %} aria-current="page"{% endif %}>{{ site.data.links.name | default: "Links" | escape }}</a>
       {%- endif %}
       <a href="/#about">About</a>
+      {%- if site.web3forms_key != "" %}<a href="/contact/"{% if page.contact %} aria-current="page"{% endif %}>Contact</a>{%- endif %}
     </nav>
     <a href="/" class="back-sm">Home</a>
     <div class="hdr-tools">
@@ -114,7 +118,9 @@
       {%- if s.sub and s.sub != "" %}
       <p class="sec-sub">{{ s.sub | escape }}</p>
       {%- endif %}
-      {%- if page.favourites %}
+      {%- if page.contact %}
+      {% if site.web3forms_key != "" %}{% include contact-form.html %}{% else %}<p class="empty">The contact form isn’t available yet.</p>{% endif %}
+      {%- elsif page.favourites %}
       {%- if s.links.size > 0 %}
       {% include linkbox.html %}
       {%- else %}

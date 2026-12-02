@@ -1,0 +1,16 @@
+  /* Contact form (/contact/) */
+  .cform{display:grid;gap:20px;max-width:760px;margin:0 auto;padding:28px 22px;background:#fff;border-top:4px solid var(--red);border-radius:12px;
+    box-shadow:0 1px 2px rgba(36,20,21,.08),0 12px 32px -12px rgba(36,20,21,.28),0 30px 60px -30px rgba(181,0,12,.18)}
+  @media (min-width:768px){.cform{grid-template-columns:1fr 1fr;padding:36px 40px}.cform .wide{grid-column:1/-1}}
+  .cform label{display:grid;gap:6px;font-size:15px;font-weight:500;color:var(--ink)}
+  .cform input:not([type=checkbox]),.cform textarea{width:100%;padding:12px 14px;border:1px solid #8a8a86;border-radius:6px;background:#fff;color:var(--ink);font:400 16px/1.5 "Barlow",Arial,sans-serif}
+  .cform textarea{min-height:160px;resize:vertical}
+  .cform input:hover,.cform textarea:hover{border-color:var(--ink)}
+  .cform input:focus-visible,.cform textarea:focus-visible{outline-offset:1px}
+  .cform .trap{display:none}
+  .cform .btn{justify-self:start;border:0;cursor:pointer;font-family:inherit}
+  .cform .btn:disabled{opacity:.55;cursor:default;transform:none}
+  .cform p{margin:0;font-size:14px;line-height:1.6}
+  .cform .status:empty{display:none}
+  .cform .status{font-size:16px;font-weight:500;color:var(--ink)}
+  .cform .status.bad{color:var(--red-deep)}

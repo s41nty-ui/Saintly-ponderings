@@ -1,0 +1,29 @@
+<form class="cform" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+  <input type="hidden" name="access_key" value="{{ site.web3forms_key | escape }}">
+  <input type="hidden" name="subject" value="New message from philipsaint.com">
+  <input class="trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <label>Name<input type="text" name="name" autocomplete="name" maxlength="100" required></label>
+  <label>Email<input type="email" name="email" autocomplete="email" maxlength="200" required></label>
+  <label class="wide">Message<textarea name="message" maxlength="5000" required></textarea></label>
+  <button class="btn wide" type="submit">Send message</button>
+  <p class="status wide" role="status"></p>
+  {%- if s.privacy and s.privacy != "" %}
+  <p class="wide">{{ s.privacy | escape }}</p>
+  {%- endif %}
+</form>
+<script>
+(function () {
+  var form = document.getElementById('contact-form'), btn = form.querySelector('button'), status = form.querySelector('.status');
+  function say(text, bad) { status.textContent = text; status.classList.toggle('bad', !!bad); }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (form.elements.botcheck.checked) return;   // hidden trap: only a spam bot ticks it
+    btn.disabled = true; say('Sending…');
+    fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) })
+      .then(function (r) { return r.json().then(function (d) { if (!r.ok || !d.success) throw new Error(); }); })
+      .then(function () { form.reset(); say('Message sent. Thank you!'); })
+      .catch(function () { say('The message wasn’t sent. Check your connection and try again in a few minutes.', true); })
+      .then(function () { btn.disabled = false; });
+  });
+})();
+</script>
