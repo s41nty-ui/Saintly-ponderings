@@ -1,12 +1,12 @@
 ---
 title: Sunderland 1 – 1 Jagiellonia Białystok
 date: 2026-11-26
-image: /brand_assets/photo_faces_blurred-1.jpg
-image_alt: " T-shirt"
-image_fit: Narrow (portrait photos)
+image: /brand_assets/tshirts-blurred.jpg
+image_alt: "Four friends in a pub wearing black Mackem in Milan and Milano T-shirts, faces blurred"
+image_fit: Fill the frame
 heading: Got wa t-shirts!
 text_image_size: Full width
-image_position: 50% 50%
+image_position: 50% 20%
 image_background: "#181818"
 ---
 It was cold! I was thinking of excuses to bunk off but Paul offered me a lift, so away we went and parked up near the ground.
