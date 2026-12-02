@@ -129,6 +129,8 @@
   /* dim the rain behind the headline and the figure, so white on white stays readable */
   .matrix-code::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 42% 46% at 24% 54%,rgba(36,20,21,.88) 35%,transparent 100%),radial-gradient(ellipse 24% 50% at 79% 55%,rgba(36,20,21,.88) 35%,transparent 100%)}
   @media (max-width:899px){.matrix-code::after{background:radial-gradient(ellipse 90% 62% at 50% 52%,rgba(36,20,21,.86) 45%,transparent 100%)}}
+  /* phones: let the red middle band show at full strength; shade only the white band, beside the white figure */
+  @media (max-width:699px){.matrix-code::after{background:linear-gradient(to right,transparent 62%,rgba(36,20,21,.5) 72%)}.hero-grid h1{text-shadow:0 0 5px #241415,0 0 10px #241415,0 0 18px #241415}}
   .hero-grid{position:relative;z-index:1;display:grid;gap:40px;padding-top:64px;align-items:center}
   @media (min-width:900px){.hero-grid{grid-template-columns:1.15fr .85fr;gap:64px;padding-top:104px}}
   .hero h1{margin:0;font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:.95;font-size:clamp(3.4rem,10vw,7.6rem);color:#fff}
