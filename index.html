@@ -373,7 +373,7 @@
     var REPEAT = true;      // true: red/white/black bands repeat across; false: one wide band of each
     var COLOURS = ['#f50111', '#ffffff', '#000000'];
     var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var W = 0, H = 0, ratio = 1, cols = 0, rows = 0, perBand = 1, cellW = ROW;
+    var W = 0, H = 0, ratio = 1, cols = 0, rows = 0, perBand = 1, shift = 0, cellW = ROW;
     var drops = [], digit = [], level = [], glyphs = [], timer = null, visible = true, last = 0, fallDue = 0, fadeDue = 0;
 
     function makeGlyphs() {
@@ -396,10 +396,13 @@
       canvas.width = Math.round(W * ratio); canvas.height = Math.round(H * ratio);
       // whole bands only, every band the same number of columns, columns stretched to fill the width exactly
       var bands = REPEAT ? 3 * Math.max(1, Math.round(W / ROW / (BAND_COLS * 3))) : 3;
+      // phones and small tablets: an odd number of colour sets, shifted so the middle band is red
+      shift = 0;
+      if (W < 900) { if (REPEAT) bands = W < 700 ? 3 : 9; shift = 3 - ((bands - 1) / 2) % 3; }
       perBand = Math.max(1, Math.round(W / ROW / bands));
       cols = bands * perBand; cellW = W / cols; rows = Math.ceil(H / ROW);
       for (var c = 0; c < cols; c++) {
-        if (drops[c] === undefined) drops[c] = -Math.floor(Math.random() * 100);
+        if (drops[c] === undefined) drops[c] = -Math.floor(Math.random() * 25);   // columns start within 2 seconds of each other
         digit[c] = digit[c] || []; level[c] = level[c] || [];
       }
       makeGlyphs(); paint();
@@ -418,7 +421,7 @@
       ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
       ctx.fillStyle = '#241415'; ctx.fillRect(0, 0, canvas.width, canvas.height);
       for (var c = 0; c < cols; c++) {
-        var set = glyphs[Math.floor(c / perBand) % 3], x = Math.round(c * cellW * ratio);
+        var set = glyphs[(Math.floor(c / perBand) + shift) % 3], x = Math.round(c * cellW * ratio);
         for (var r = 0; r < rows; r++) if (level[c][r] > 0) { ctx.globalAlpha = level[c][r]; ctx.drawImage(set[digit[c][r]], x, Math.round(r * ROW * ratio)); }
       }
     }
