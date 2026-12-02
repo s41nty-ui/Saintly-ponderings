@@ -165,6 +165,8 @@
   @media (min-width:900px){.about{grid-template-columns:.8fr 1.2fr;gap:60px}}
   .about p{margin:0 0 1.15rem;max-width:62ch;font-size:16px;line-height:1.6}
   .about-h{display:flex;align-items:center;gap:.5em}
+  .about-photo{margin-top:24px}
+  @media (min-width:900px){.about-photo{margin-top:40px}}
   /* the saint.jpg is white-on-black: invert to black-on-white, then multiply so the white drops into the grey */
   .about-saint{height:2.6em;width:auto;flex:none;filter:invert(1) brightness(1.05);mix-blend-mode:multiply}
 
@@ -273,25 +275,21 @@
   </section>
 {%- endif %}
 
-  <section class="sec">
-    <div class="wrap">
-      <div class="cover">
-        <img src="brand_assets/solpic.jpg" alt="A supporter with arms outstretched in front of a packed stadium">
-        <div class="ov2"></div>
-        <div class="ov1"></div>
-      </div>
-      <p class="h-med" style="margin-top:20px;text-align:center">Wise men say only fools rush in&nbsp;...</p>
-    </div>
-  </section>
-
-
-  <section id="about" class="sec sec-grey">
+  <section id="about" class="sec">
     <div class="wrap about">
       <h2 class="h-med about-h" style="font-size:clamp(24px,2.6vw,35px)"><img class="about-saint" src="brand_assets/the%20saint.jpg" alt="" aria-hidden="true"><span>About Saintly Ponderings</span></h2>
       <div>
         <p>My brother gave me this domain as a present, hoping I might stop watching TV, build this site, put stuff down and stop bending his ear. Let’s see.</p>
         <p>It’s like a blog, I suppose, and will develop.</p>
       </div>
+    </div>
+    <div class="wrap about-photo">
+      <div class="cover">
+        <img src="brand_assets/solpic.jpg" alt="A supporter with arms outstretched in front of a packed stadium">
+        <div class="ov2"></div>
+        <div class="ov1"></div>
+      </div>
+      <p class="h-med" style="margin-top:20px;text-align:center">Wise men say only fools rush in&nbsp;...</p>
     </div>
   </section>
 
