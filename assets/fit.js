@@ -17,6 +17,9 @@
     var lh = parseFloat(getComputedStyle(blocks[0]).lineHeight) || 24;
     var limit = pic.getBoundingClientRect().bottom + 2 * lh + 0.5;
     for (var i = 0; i < blocks.length; i++) {
+      // A picture still loading has no height yet, so don't count it as fitting (re-measured once it loads)
+      var imgs = blocks[i].querySelectorAll('img');
+      for (var k = 0; k < imgs.length; k++) if (!imgs[k].complete || !imgs[k].naturalWidth) return i;
       if (blocks[i].getBoundingClientRect().bottom > limit) return i;
     }
     return blocks.length;
@@ -26,6 +29,10 @@
     var run = function () { fn(); };
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(run); else window.addEventListener('load', run);
     var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(run, 150); });
+    // pictures inside article text: measure again as each one arrives ("load" doesn't bubble, so capture it)
+    var p; document.addEventListener('load', function (e) {
+      if (e.target.tagName === 'IMG' && e.target.closest('.row-body')) { clearTimeout(p); p = setTimeout(run, 50); }
+    }, true);
   }
 
   // Homepage: hide what doesn't fit. Every row still links to its page, which holds the comments.
