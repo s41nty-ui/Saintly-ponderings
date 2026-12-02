@@ -361,7 +361,7 @@
       if (e.key === 'Escape' && body.classList.contains('menu-open')) setOpen(false);
     });
   })();
-  // Binary rain behind the hero, in Sunderland's red, white and black.
+  // Rain of football points (0 for a loss, 1 for a draw, 3 for a win) behind the hero, in Sunderland's red, white and black.
   // The screen is never cleared: each digit stays where it landed and fades a little every 1/20 second (see FADE)
   // (brightness is kept per digit, because repeated 1% fades of a canvas stall and leave smears).
   // Confined to the hero, crisp on high-DPI screens, paused off screen, still for reduced motion.
@@ -380,7 +380,7 @@
 
     function makeGlyphs() {
       glyphs = COLOURS.map(function (colour, n) {
-        return ['0', '1'].map(function (ch) {
+        return ['0', '1', '3'].map(function (ch) {
           var c = document.createElement('canvas'), g = c.getContext('2d');
           c.width = Math.ceil(cellW * ratio); c.height = Math.ceil(ROW * ratio);
           g.scale(ratio, ratio); g.font = 'bold 20px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
@@ -412,7 +412,7 @@
     function fall() {
       for (var c = 0; c < cols; c++) {
         var r = drops[c]++;
-        if (r >= 0 && r < rows) { digit[c][r] = Math.random() < 0.5 ? 0 : 1; level[c][r] = 1; }
+        if (r >= 0 && r < rows) { digit[c][r] = Math.floor(Math.random() * 3); level[c][r] = 1; }
         else if (r >= rows && Math.random() > 0.975) drops[c] = 0;
       }
     }
