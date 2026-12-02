@@ -310,6 +310,12 @@ content:
             label: Picture (optional)
             description: "Shown in the circle instead of the first letter. A square photo works best."
             type: image
+          - name: ring
+            label: Ring colour round the picture
+            type: select
+            default: "Red"
+            options:
+              values: ["Red", "Black"]
           - name: note
             label: Short note (optional)
             type: string
