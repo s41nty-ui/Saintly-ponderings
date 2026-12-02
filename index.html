@@ -89,6 +89,8 @@
   .hdr nav a{color:rgba(255,255,255,.88);font-size:15px;transition:opacity .15s ease-out}
   .hdr nav a:hover{color:#fff;opacity:1;text-decoration:underline;text-underline-offset:6px}
   .hdr nav a:active{opacity:.7}
+  /* the section on screen (About), matching the current page's underline on section pages */
+  .hdr nav a[aria-current]{color:#fff;text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--red);text-decoration-thickness:2px}
   .menu-btn{display:grid;place-items:center;background:none;border:0;color:#fff;padding:6px;border-radius:999px;cursor:pointer;transition:transform .35s var(--spring)}
   .menu-btn:hover{transform:scale(1.1)} .menu-btn:active{transform:scale(.92)}
   @media (min-width:900px){.menu-btn{display:none}}
@@ -448,6 +450,17 @@
     if ('ResizeObserver' in window) new ResizeObserver(function () { resize(); }).observe(root);
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = !!(es[0] && es[0].isIntersecting); if (visible) start(); else stop(); }).observe(root);
     document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
+  })();
+</script>
+<script>
+  // underline About in the header while that section is on screen (it lives on this page, not its own)
+  (function () {
+    var about = document.getElementById('about'), links = document.querySelectorAll('.hdr nav a[href="#about"]');
+    if (!about || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (es) {
+      var on = es[es.length - 1].isIntersecting;
+      links.forEach(function (a) { if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+    }, { rootMargin: '-45% 0px -45% 0px' }).observe(about);
   })();
 </script>
 <script src="/assets/fit.js"></script>
