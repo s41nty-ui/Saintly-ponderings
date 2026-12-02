@@ -15,4 +15,5 @@
   .lb-note{font-size:14px;line-height:1.5;color:var(--ink-soft)}
   .lb-site{font-size:13px;color:var(--red-deep)}
   .lb-go{flex:none;color:var(--red);transition:transform .35s var(--spring)}
+  .lb-pic{object-fit:cover;background:var(--grey-bg);border:3px solid var(--red);box-shadow:none}   /* a favourite with its own picture instead of a letter */
   @media (max-width:520px){.lb-item{gap:14px;padding:16px}.lb-mono{width:44px;height:44px;font-size:22px}}

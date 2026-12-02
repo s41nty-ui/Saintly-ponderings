@@ -306,6 +306,10 @@ content:
             description: "The full address, starting https://"
             type: string
             required: true
+          - name: image
+            label: Picture (optional)
+            description: "Shown in the circle instead of the first letter. A square photo works best."
+            type: image
           - name: note
             label: Short note (optional)
             type: string
