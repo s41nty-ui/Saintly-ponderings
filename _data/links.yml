@@ -2,7 +2,7 @@
 # Edited in Pages CMS under "Favourites (homepage list)". The section is hidden while the list is empty.
 name: Favourites
 sub: "People and websites I like"
-icon: "/brand_assets/favourites-figure.png"
+icon: "/brand_assets/favourites-cake.png"
 icon_invert: false
 grey: true
 links:
