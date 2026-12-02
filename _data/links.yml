@@ -2,8 +2,8 @@
 # Edited in Pages CMS under "Favourites (homepage list)". The section is hidden while the list is empty.
 name: Favourites
 sub: "People and websites I like"
-icon: "/brand_assets/the saint.jpg"
-icon_invert: true
+icon: "/brand_assets/favourites-figure.png"
+icon_invert: false
 grey: true
 links:
   - title: "Dr John Saint"
