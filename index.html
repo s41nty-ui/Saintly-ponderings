@@ -130,7 +130,7 @@
   .matrix-code::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 42% 46% at 24% 54%,rgba(36,20,21,.88) 35%,transparent 100%),radial-gradient(ellipse 24% 50% at 79% 55%,rgba(36,20,21,.88) 35%,transparent 100%)}
   @media (max-width:899px){.matrix-code::after{background:radial-gradient(ellipse 90% 62% at 50% 52%,rgba(36,20,21,.86) 45%,transparent 100%)}}
   /* phones: let the red middle band show at full strength; shade only the white band, beside the white figure */
-  @media (max-width:699px){.matrix-code::after{background:linear-gradient(to right,transparent 62%,rgba(36,20,21,.5) 72%)}.hero-grid h1{text-shadow:0 0 5px #241415,0 0 10px #241415,0 0 18px #241415}}
+  @media (max-width:699px){.matrix-code::after{background:linear-gradient(to right,transparent 62%,rgba(36,20,21,.12) 72%)}.hero-grid h1{text-shadow:0 0 5px #241415,0 0 10px #241415,0 0 18px #241415}}
   .hero-grid{position:relative;z-index:1;display:grid;gap:40px;padding-top:64px;align-items:center}
   @media (min-width:900px){.hero-grid{grid-template-columns:1.15fr .85fr;gap:64px;padding-top:104px}}
   .hero h1{margin:0;font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:.95;font-size:clamp(3.4rem,10vw,7.6rem);color:#fff}
@@ -362,7 +362,7 @@
     });
   })();
   // Binary rain behind the hero, in Sunderland's red, white and black.
-  // The screen is never cleared: each digit stays where it landed and fades by 1% every 1/20 second (red by 0.5%)
+  // The screen is never cleared: each digit stays where it landed and fades a little every 1/20 second (see FADE)
   // (brightness is kept per digit, because repeated 1% fades of a canvas stall and leave smears).
   // Confined to the hero, crisp on high-DPI screens, paused off screen, still for reduced motion.
   (function () {
@@ -370,7 +370,7 @@
     if (!root) return;
     var canvas = root.querySelector('canvas'), ctx = canvas.getContext('2d');
     if (!ctx) return;
-    var ROW = 20, FALL_MS = 80, FADE_MS = 50, FADE = [0.005, 0.01, 0.01];   // fade per step: red, white, black (red lasts twice as long)
+    var ROW = 20, FALL_MS = 80, FADE_MS = 50, FADE = [0.005, 0.0065, 0.01];   // fade per step: red, white, black (lasting 10s, 7.7s, 5s)
     var BAND_COLS = 5;      // columns in one colour band, as near as the width allows
     var REPEAT = true;      // true: red/white/black bands repeat across; false: one wide band of each
     var COLOURS = ['#f50111', '#ffffff', '#000000'];
@@ -426,8 +426,8 @@
       ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
       ctx.fillStyle = '#241415'; ctx.fillRect(0, 0, canvas.width, canvas.height);
       for (var c = 0; c < cols; c++) {
-        var set = glyphs[(Math.floor(c / perBand) + shift) % 3], x = Math.round(c * cellW * ratio);
-        for (var r = 0; r < rows; r++) if (level[c][r] > 0) { ctx.globalAlpha = level[c][r]; ctx.drawImage(set[digit[c][r]], x, Math.round(r * ROW * ratio)); }
+        var n = (Math.floor(c / perBand) + shift) % 3, set = glyphs[n], white = n === 1, x = Math.round(c * cellW * ratio);
+        for (var r = 0; r < rows; r++) if (level[c][r] > 0) { ctx.globalAlpha = white ? Math.pow(level[c][r], 0.65) : level[c][r]; ctx.drawImage(set[digit[c][r]], x, Math.round(r * ROW * ratio)); }
       }
     }
     function advance(ms) {
