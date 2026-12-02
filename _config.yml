@@ -5,10 +5,6 @@
 title: Saintly Ponderings
 url: https://philipsaint.com
 
-# Hyvor Talk comments under every article. Paste the website ID from
-# https://talk.hyvor.com/console (Settings → Website). Leave empty to hide comments.
-hyvor_talk_id: "16938"
-
 # Contact form (/contact/). Paste the Web3Forms access key (it is meant to be public).
 # Leave empty to hide Contact from the menus.
 web3forms_key: "014798d4-b94e-4dc2-94ff-baa7eb3f7dde"

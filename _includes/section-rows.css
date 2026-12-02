@@ -44,3 +44,5 @@
   /* Mobile: summaries live in the report box, so rows show only title, photo, heading and date */
   @media (max-width:899px){.row-text .row-body,.row-text p,.row > div > p{display:none}.row-text-h{margin:4px 0 0}}
   @media (min-width:900px){.row-feature{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.row-feature .row-pic{margin:0}}
+  /* Desktop: a row with nothing more to read has no arrow and no link */
+  @media (min-width:900px){.row.no-overflow{pointer-events:none;cursor:default}.row.no-overflow > svg{visibility:hidden}}
