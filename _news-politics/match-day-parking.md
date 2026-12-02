@@ -10,4 +10,4 @@ heading: Isn't she lovely..
 text_image_size: Full width
 image_position: 50% 8%
 ---
-What's being proposed, who it affects, and how to have your say before the deadline.
+Suella is most likely very attractive and vibrant when with those she loves, but her politics are nasty and it make her look nasty.
