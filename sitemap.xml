@@ -8,6 +8,12 @@ layout: null
     <lastmod>{{ site.time | date: "%Y-%m-%d" }}</lastmod>
   </url>
 {%- for s in site.data.sections.sections %}
+{%- if site[s.collection].size > 0 %}
+  <url>
+    <loc>https://philipsaint.com/{{ s.collection }}/</loc>
+    <lastmod>{{ site.time | date: "%Y-%m-%d" }}</lastmod>
+  </url>
+{%- endif %}
 {%- for a in site[s.collection] %}
   <url>
     <loc>https://philipsaint.com{{ a.url }}</loc>

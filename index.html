@@ -150,42 +150,7 @@
   .btn:hover{background:#3a2526;transform:translateY(-1px)}
   .btn:active{background:#170c0d;transform:scale(.97)}
 
-  /* Sections */
-  .sec{padding:56px 0}
-  @media (min-width:768px){.sec{padding:80px 0}}
-  .sec-grey{background:var(--grey-bg)}
-  .sec-title{margin:0 0 32px;text-align:center;font-size:clamp(20px,2.6vw,35px);font-weight:300;text-transform:uppercase;color:var(--ink);line-height:1.15}
-  .sec-sub{margin:-18px auto 32px;text-align:center;white-space:nowrap;font-size:clamp(11px,3.4vw,19px);font-weight:300;line-height:1.4;color:var(--ink-soft)}
-  .sec-title--icon{display:flex;align-items:center;justify-content:center;gap:.3em}
-  .sec-title--icon .kicker{width:2.4em;height:2.4em;flex:none;margin:-.5em 0}
-  .sec-title--icon .kicker-img{width:auto;height:2.6em;mix-blend-mode:multiply}
-  .sec-title--icon .kicker-invert{filter:invert(1) brightness(1.05)}   /* white-on-black logos, e.g. the saint.jpg (same as About) */
-  .panel{background:#fff;padding:16px;border-radius:0}
-  @media (min-width:768px){.panel{padding:24px 30px}}
-  .sec:not(.sec-grey) .panel{background:var(--grey-bg)}
-  .sec:not(.sec-grey) .row{background:#fff}
-
-  .row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 20px;padding:16px 18px;margin-bottom:10px;background:var(--row-bg);border-radius:10px;color:var(--ink);transition:transform .35s var(--spring),opacity .15s}
-  .row:last-child{margin-bottom:0}
-  .row h3{margin:0;font-size:clamp(16px,1.7vw,20px);font-weight:400;line-height:1.3}
-  .row p{margin:4px 0 0;font-size:14px;color:var(--ink-soft);max-width:70ch}
-  .row .meta{display:block;margin-top:6px;font-size:13px;color:#777}
-  .row svg{color:var(--red);transition:transform .35s var(--spring)}
-  .row:hover svg{transform:translateX(4px)}
-  .row:hover h3{color:var(--red)}
-  .row:active{transform:scale(.995);opacity:.85}
-  .more{display:flex;justify-content:center;margin-top:24px}
-  .row-pic{position:relative;overflow:hidden;margin:12px 0 4px;max-width:640px;aspect-ratio:16/9;border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 8px 20px -8px rgba(181,0,12,.25)}
-  .row-pic img{width:100%;height:100%;object-fit:cover;object-position:62% 30%;transition:transform .5s var(--spring)}
-  .row-pic .tint{position:absolute;inset:0;background:var(--red);mix-blend-mode:multiply;opacity:.15}
-  .row-pic .fade{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.35),transparent 50%)}
-  .row:hover .row-pic img{transform:scale(1.03)}
-  .row-feature{display:grid;gap:4px 28px;margin-top:12px}
-  .row-feature .row-pic{margin:0 0 8px}
-  .row-text-h{margin:0 0 10px;font-size:clamp(18px,1.9vw,24px);font-weight:500;line-height:1.25;color:var(--ink)}
-  .row-text p{margin:0 0 .9em;font-size:15px;line-height:1.6}
-  .row-text p:last-of-type{margin-bottom:0}
-  .row-body > .cut{display:none}
+{% include section-rows.css %}
   /* Links section: one framed box listing people and websites; each entry opens the other site */
   .linkbox{list-style:none;margin:0 auto;padding:6px 0;max-width:760px;background:#fff;border-top:4px solid var(--red);border-radius:12px;
     box-shadow:0 1px 2px rgba(36,20,21,.08),0 12px 32px -12px rgba(36,20,21,.28),0 30px 60px -30px rgba(181,0,12,.18)}
@@ -204,18 +169,6 @@
   .lb-site{font-size:13px;color:var(--red-deep)}
   .lb-go{flex:none;color:var(--red);transition:transform .35s var(--spring)}
   @media (max-width:520px){.lb-item{gap:14px;padding:16px}.lb-mono{width:44px;height:44px;font-size:22px}}
-  /* Links in article text: plain underlined text here (the whole row is already a link), clickable on the article page */
-  .row-body .in-link{text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(0,0,0,.35)}
-  /* "Size of pictures in the text" (Pages CMS): shrink and centre pictures inside the article text */
-  .imgs-half img,.imgs-third img{margin-left:auto;margin-right:auto}
-  .imgs-half img{max-width:50%}
-  .imgs-third img{max-width:33.333%}
-  /* Mobile: summaries live in the report box, so rows show only title, photo, heading and date */
-  @media (max-width:899px){.row-text .row-body,.row-text p,.row > div > p{display:none}.row-text-h{margin:4px 0 0}}
-  /* Extra rows stay hidden until "All match reports" is pressed */
-  .panel:not(.show-all) > .row-extra{display:none}
-  .panel:not(.show-all) > .row:nth-last-child(1 of .row:not(.row-extra)){margin-bottom:0}
-  @media (min-width:900px){.row-feature{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.row-feature .row-pic{margin:0}}
 
   /* Photo block */
   .cover{position:relative;overflow:hidden;height:clamp(300px,52vw,560px)}
@@ -254,7 +207,7 @@
     </a>
     <nav aria-label="Main">
       {%- for x in site.data.sections.sections %}{%- if site[x.collection].size > 0 %}
-      <a href="#{{ x.id }}">{{ x.name | escape }}</a>
+      <a href="/{{ x.collection }}/">{{ x.name | escape }}</a>
       {%- endif %}{%- endfor %}
       {%- if site.data.links.links.size > 0 %}
       <a href="#links">{{ site.data.links.name | default: "Links" | escape }}</a>
@@ -275,7 +228,7 @@
 <div class="subnav">
   <div class="wrap">
     {%- for x in site.data.sections.sections %}{%- if site[x.collection].size > 0 %}
-    <a href="#{{ x.id }}">{{ x.name | escape }}</a>
+    <a href="/{{ x.collection }}/">{{ x.name | escape }}</a>
     {%- endif %}{%- endfor %}
     {%- if site.data.links.links.size > 0 %}
     <a href="#links">{{ site.data.links.name | default: "Links" | escape }}</a>
@@ -309,11 +262,13 @@
       {%- endif %}
       {%- assign list = site[s.collection] | sort: "date" | reverse %}
       <div class="panel">
-        {%- for a in list %}
+        {%- for a in list limit: 3 %}
         {% include article-row.html a=a %}
         {%- endfor %}
       </div>
-      <div class="more"><button type="button" class="btn" data-show-all aria-expanded="false">{{ s.all | escape }}</button></div>
+      {%- if list.size > 3 %}
+      <div class="more"><a class="btn" href="/{{ s.collection }}/">{{ s.all | escape }}</a></div>
+      {%- endif %}
     </div>
   </section>
 {%- endif %}{% endfor %}
@@ -375,7 +330,7 @@
       <span style="font-family:'Big Shoulders Display',Impact,sans-serif;font-size:24px;font-weight:800;color:#fff">Saintly Ponderings</span>
     </a>
     <p style="margin:20px 0 0">&copy; 2026 Saintly Ponderings. All rights reserved.</p>
-    <p class="links" style="margin:6px 0 0">{%- for x in site.data.sections.sections %}{%- if site[x.collection].size > 0 %}<a href="#{{ x.id }}">{{ x.name | escape }}</a><span style="margin:0 10px;color:#bbb">|</span>{%- endif %}{%- endfor %}{%- if site.data.links.links.size > 0 %}<a href="#links">{{ site.data.links.name | default: "Links" | escape }}</a><span style="margin:0 10px;color:#bbb">|</span>{%- endif %}<a href="#about">About</a></p>
+    <p class="links" style="margin:6px 0 0">{%- for x in site.data.sections.sections %}{%- if site[x.collection].size > 0 %}<a href="/{{ x.collection }}/">{{ x.name | escape }}</a><span style="margin:0 10px;color:#bbb">|</span>{%- endif %}{%- endfor %}{%- if site.data.links.links.size > 0 %}<a href="#links">{{ site.data.links.name | default: "Links" | escape }}</a><span style="margin:0 10px;color:#bbb">|</span>{%- endif %}<a href="#about">About</a></p>
     <p style="margin:10px 0 0"><a href="https://philipsaint.com/" style="color:var(--red)">philipsaint.com</a></p>
   </div>
 </footer>
@@ -390,7 +345,7 @@
   </div>
   <nav>
     {%- for x in site.data.sections.sections %}{%- if site[x.collection].size > 0 %}
-    <a href="#{{ x.id }}" data-menu-close>{{ x.name | escape }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
+    <a href="/{{ x.collection }}/" data-menu-close>{{ x.name | escape }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
     {%- endif %}{%- endfor %}
     {%- if site.data.links.links.size > 0 %}
     <a href="#links" data-menu-close>{{ site.data.links.name | default: "Links" | escape }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
@@ -464,23 +419,6 @@
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = !!(es[0] && es[0].isIntersecting); if (visible) start(); else stop(); }).observe(root);
     document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
   })();
-  // Every section shows its 3 newest articles; older ones wait behind that section's "All..." button.
-  // The button only appears when something is tucked away, so adding a 4th article brings it back.
-  var SHOW_FIRST = 3;
-  document.querySelectorAll('[data-show-all]').forEach(function (btn) {
-    var panel = btn.closest('.wrap').querySelector('.panel');
-    var rows = Array.prototype.filter.call(panel.children, function (el) { return el.classList.contains('row'); });
-    rows.forEach(function (row, i) { row.classList.toggle('row-extra', i >= SHOW_FIRST); });
-    if (rows.length <= SHOW_FIRST) { btn.closest('.more').hidden = true; return; }
-    var label = btn.textContent;
-    btn.addEventListener('click', function () {
-      var open = panel.classList.toggle('show-all');
-      btn.setAttribute('aria-expanded', String(open));
-      btn.textContent = open ? 'Show fewer' : label;
-      if (window.SPLayoutRows) SPLayoutRows();
-      if (!open) panel.scrollIntoView({ block: 'start' });
-    });
-  });
 </script>
 <script src="/assets/fit.js"></script>
 <script>SPWhenReady(SPLayoutRows);</script>

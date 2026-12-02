@@ -113,14 +113,14 @@
     </a>
     <nav aria-label="Main">
       {%- for x in site.data.sections.sections %}{%- if site[x.collection].size > 0 %}
-      <a href="/#{{ x.id }}">{{ x.name | escape }}</a>
+      <a href="/{{ x.collection }}/">{{ x.name | escape }}</a>
       {%- endif %}{%- endfor %}
       {%- if site.data.links.links.size > 0 %}
       <a href="/#links">{{ site.data.links.name | default: "Links" | escape }}</a>
       {%- endif %}
       <a href="/#about">About</a>
     </nav>
-    <a href="/#{{ s.id }}" class="back-sm">{{ s.all | escape }}</a>
+    <a href="/{{ s.collection }}/" class="back-sm">{{ s.all | escape }}</a>
     <div class="hdr-tools">
       <button class="search-btn" type="button" aria-label="Search articles" aria-haspopup="dialog" aria-controls="site-search" data-search-open>
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
@@ -132,7 +132,7 @@
 <main>
   <article class="sec{% if s.grey %} sec-grey{% endif %}">
     <div class="wrap article">
-      <a href="/#{{ s.id }}" class="crumb">
+      <a href="/{{ s.collection }}/" class="crumb">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3M9 6l-6 6 6 6"/></svg>
         {{ s.name | escape }}
       </a>
@@ -149,7 +149,7 @@
         <hyvor-talk-comments website-id="{{ site.hyvor_talk_id }}" page-id="{{ page.url }}" page-title="{{ page.title | escape }}" colors="light" loading="lazy"></hyvor-talk-comments>
       </section>
 {%- endif %}
-      <div class="more"><a href="/#{{ s.id }}" class="btn">{{ s.back | escape }}</a></div>
+      <div class="more"><a href="/{{ s.collection }}/" class="btn">{{ s.back | escape }}</a></div>
     </div>
   </article>
 </main>
