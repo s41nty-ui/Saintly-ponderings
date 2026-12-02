@@ -1,13 +1,14 @@
-  /* Links section: one framed box listing people and websites; each entry opens the other site */
-  .linkbox{list-style:none;margin:0 auto;padding:6px 0;max-width:760px;background:#fff;border-top:4px solid var(--red);border-radius:12px;
-    box-shadow:0 1px 2px rgba(36,20,21,.08),0 12px 32px -12px rgba(36,20,21,.28),0 30px 60px -30px rgba(181,0,12,.18)}
-  .linkbox li + li{border-top:1px solid var(--line)}
-  .lb-item{display:flex;align-items:center;gap:18px;padding:18px 22px;color:var(--ink);border-radius:8px;transition:transform .35s var(--spring),opacity .15s}
-  .lb-item:hover{background:var(--grey-bg)}
+  /* Favourites: a separate box for each person or website, two per line (one on phones) */
+  .linkbox{list-style:none;display:grid;gap:20px;margin:0 auto;padding:0;max-width:1000px}
+  @media (min-width:768px){.linkbox{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}}
+  .linkbox li{display:grid}
+  .lb-item{display:flex;align-items:center;gap:18px;padding:22px;color:var(--ink);background:#fff;border-top:4px solid var(--red);border-radius:12px;
+    box-shadow:0 1px 2px rgba(36,20,21,.08),0 10px 24px -12px rgba(36,20,21,.28),0 20px 40px -24px rgba(181,0,12,.18);transition:transform .35s var(--spring),opacity .15s}
+  .lb-item:hover{transform:translateY(-3px)}
   .lb-item:hover .lb-title{color:var(--red)}
   .lb-item:hover .lb-go{transform:translate(3px,-3px)}
   .lb-item:active{opacity:.75;transform:scale(.99)}
-  .lb-item:focus-visible{outline-offset:-2px}
+  .lb-item:focus-visible{outline-offset:3px}
   .lb-mono{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--dark);color:#fff;
     font:800 26px/1 "Big Shoulders Display",Impact,sans-serif;box-shadow:inset 0 0 0 3px var(--red)}
   .lb-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
