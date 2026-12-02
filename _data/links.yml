@@ -1,25 +1,29 @@
-# The "Favourites" section at the end of the homepage: people and websites I like.
-# Edited in Pages CMS under "Favourites (homepage list)". The section is hidden while the list is empty.
 name: Favourites
-sub: "People and websites I like"
-icon: "/brand_assets/favourites-cake-out.png"
+sub: People and websites I like
+icon: /brand_assets/favourites-cake-out.png
 icon_invert: false
 grey: true
 links:
-  - title: "Dr John Saint"
-    url: "https://johnsaint.com"
-    image: "/brand_assets/john-saint.jpg"
-    note: "Assistant Professor, researcher and data analytics educator in London"
-  - title: "Gala Arch"
-    url: "https://www.galaarch.com/"
-    image: "/brand_assets/gala-arch.png"
-    ring: "Black"
+  - title: Dr John Saint
+    url: https://johnsaint.com
+    image: /brand_assets/john-saint.jpg
+    ring: Red
+    note: Assistant Professor, researcher and data analytics educator in London
+  - title: Gala Arch
+    url: https://www.galaarch.com/
+    image: /brand_assets/gala-arch.png
+    ring: Black
     note: "UK technology consultancy: architecture, software and applied AI"
-  - title: "ethos.codes"
-    url: "https://www.ethos.codes/"
-    image: "/brand_assets/ethos-codes.png"
+  - title: ethos.codes
+    url: https://www.ethos.codes/
+    image: /brand_assets/ethos-codes.png
+    ring: Red
     note: "Play, create and learn: browser games, creative coding and GCSE learning"
-  - title: "Kevin O'Malley"
-    url: "https://www.kevinomalley.org/"
-    image: "/brand_assets/kevin-omalley.jpg"
-    note: "Urban Innovation Specialist"
+  - title: Kevin O'Malley
+    url: https://www.kevinomalley.org/
+    image: /brand_assets/kevin-omalley.jpg
+    ring: Red
+    note: Urban Innovation Specialist
+  - title: Eleanor Alty
+    url: https://hederagardendesign.co.uk/
+    ring: Red
