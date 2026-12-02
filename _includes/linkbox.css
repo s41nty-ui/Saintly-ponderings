@@ -1,0 +1,18 @@
+  /* Links section: one framed box listing people and websites; each entry opens the other site */
+  .linkbox{list-style:none;margin:0 auto;padding:6px 0;max-width:760px;background:#fff;border-top:4px solid var(--red);border-radius:12px;
+    box-shadow:0 1px 2px rgba(36,20,21,.08),0 12px 32px -12px rgba(36,20,21,.28),0 30px 60px -30px rgba(181,0,12,.18)}
+  .linkbox li + li{border-top:1px solid var(--line)}
+  .lb-item{display:flex;align-items:center;gap:18px;padding:18px 22px;color:var(--ink);border-radius:8px;transition:transform .35s var(--spring),opacity .15s}
+  .lb-item:hover{background:var(--grey-bg)}
+  .lb-item:hover .lb-title{color:var(--red)}
+  .lb-item:hover .lb-go{transform:translate(3px,-3px)}
+  .lb-item:active{opacity:.75;transform:scale(.99)}
+  .lb-item:focus-visible{outline-offset:-2px}
+  .lb-mono{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--dark);color:#fff;
+    font:800 26px/1 "Big Shoulders Display",Impact,sans-serif;box-shadow:inset 0 0 0 3px var(--red)}
+  .lb-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .lb-title{font-size:clamp(17px,1.8vw,21px);font-weight:500;line-height:1.3}
+  .lb-note{font-size:14px;line-height:1.5;color:var(--ink-soft)}
+  .lb-site{font-size:13px;color:var(--red-deep)}
+  .lb-go{flex:none;color:var(--red);transition:transform .35s var(--spring)}
+  @media (max-width:520px){.lb-item{gap:14px;padding:16px}.lb-mono{width:44px;height:44px;font-size:22px}}

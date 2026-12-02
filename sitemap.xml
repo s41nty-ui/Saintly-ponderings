@@ -21,4 +21,10 @@ layout: null
   </url>
 {%- endfor %}
 {%- endfor %}
+{%- if site.data.links.links.size > 0 %}
+  <url>
+    <loc>https://philipsaint.com/favourites/</loc>
+    <lastmod>{{ site.time | date: "%Y-%m-%d" }}</lastmod>
+  </url>
+{%- endif %}
 </urlset>

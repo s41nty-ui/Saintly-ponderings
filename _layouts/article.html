@@ -116,7 +116,7 @@
       <a href="/{{ x.collection }}/">{{ x.name | escape }}</a>
       {%- endif %}{%- endfor %}
       {%- if site.data.links.links.size > 0 %}
-      <a href="/#links">{{ site.data.links.name | default: "Links" | escape }}</a>
+      <a href="/favourites/">{{ site.data.links.name | default: "Links" | escape }}</a>
       {%- endif %}
       <a href="/#about">About</a>
     </nav>

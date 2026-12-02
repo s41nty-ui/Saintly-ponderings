@@ -4,14 +4,19 @@
   Each section folder has a tiny index.html that sets `section:` to the article folder name.
   Rows and headings share their styles with the homepage (_includes/section-rows.css).
 {% endcomment %}
-{%- assign s = site.data.sections.sections | where: "collection", page.section | first -%}
-{%- assign list = site[page.section] | sort: "date" | reverse -%}
+{%- comment %} /favourites/ also uses this layout (page.favourites: true): its heading comes from _data/links.yml {% endcomment %}
+{%- if page.favourites -%}
+  {%- assign s = site.data.links -%}
+{%- else -%}
+  {%- assign s = site.data.sections.sections | where: "collection", page.section | first -%}
+  {%- assign list = site[page.section] | sort: "date" | reverse -%}
+{%- endif -%}
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ s.name | escape }} | Saintly Ponderings</title>
-<meta name="description" content="{% if s.sub and s.sub != '' %}{{ s.sub | escape }}. {% endif %}Every {{ s.name | escape }} article on Saintly Ponderings, Philip Saint's blog.">
+<meta name="description" content="{% if s.sub and s.sub != '' %}{{ s.sub | escape }}. {% endif %}{% if page.favourites %}Links to people and websites Philip Saint likes.{% else %}Every {{ s.name | escape }} article on Saintly Ponderings, Philip Saint's blog.{% endif %}">
 <link rel="canonical" href="https://philipsaint.com{{ page.url }}">
 <link rel="icon" type="image/png" href="/brand_assets/psaint_logo.png">
 <meta property="og:type" content="website">
@@ -56,6 +61,7 @@
   @media (min-width:900px){.hdr .back-sm{display:none}}
 
 {% include section-rows.css %}
+{% include linkbox.css %}
   .sec-page h1.sec-title{font-size:clamp(26px,3.4vw,44px)}
   /* bigger title than the homepage, so keep the picture at homepage size and give the subheading room */
   .sec-page .sec-title--icon .kicker-img{height:2.1em}
@@ -85,7 +91,7 @@
       <a href="/{{ x.collection }}/"{% if x.collection == page.section %} aria-current="page"{% endif %}>{{ x.name | escape }}</a>
       {%- endif %}{%- endfor %}
       {%- if site.data.links.links.size > 0 %}
-      <a href="/#links">{{ site.data.links.name | default: "Links" | escape }}</a>
+      <a href="/favourites/"{% if page.favourites %} aria-current="page"{% endif %}>{{ site.data.links.name | default: "Links" | escape }}</a>
       {%- endif %}
       <a href="/#about">About</a>
     </nav>
@@ -102,12 +108,19 @@
   <section class="sec sec-page{% if s.grey %} sec-grey{% endif %}">
     <div class="wrap">
       <h1 class="sec-title{% if s.icon and s.icon != '' %} sec-title--icon{% endif %}">
-        {%- if s.icon and s.icon != "" %}<img class="kicker kicker-img" src="{{ s.icon | uri_escape }}" alt="" aria-hidden="true">{% endif %}
-        <span>{{ s.name | escape }}</span>
+        {%- if s.icon and s.icon != "" %}<img class="kicker kicker-img{% if s.icon_invert %} kicker-invert{% endif %}" src="{{ s.icon | uri_escape }}" alt="" aria-hidden="true">{% endif %}
+        <span>{{ s.name | default: "Links" | escape }}</span>
       </h1>
       {%- if s.sub and s.sub != "" %}
       <p class="sec-sub">{{ s.sub | escape }}</p>
       {%- endif %}
+      {%- if page.favourites %}
+      {%- if s.links.size > 0 %}
+      {% include linkbox.html %}
+      {%- else %}
+      <p class="empty">No favourites here yet.</p>
+      {%- endif %}
+      {%- else %}
       <div class="panel">
         {%- for a in list %}
         {% include article-row.html a=a %}
@@ -115,6 +128,7 @@
         <p class="empty">No articles here yet.</p>
         {%- endfor %}
       </div>
+      {%- endif %}
       <div class="more"><a href="/" class="btn">Back to the homepage</a></div>
     </div>
   </section>
