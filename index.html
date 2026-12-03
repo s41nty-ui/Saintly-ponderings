@@ -187,6 +187,10 @@
   .about-h{display:flex;align-items:center;gap:.5em}
   .about-photo{margin-top:24px}
   @media (min-width:900px){.about-photo{margin-top:40px}}
+  /* About photo: no wider than the original file, with a lighter tint and fade so it looks clearer */
+  .about-photo .cover{max-width:935px;margin-left:auto;margin-right:auto}
+  .about-photo .cover .ov2{opacity:.12}
+  .about-photo .cover .ov1{background:linear-gradient(to top,rgba(0,0,0,.3),transparent 45%)}
   /* the saint.jpg is white-on-black: invert to black-on-white, then multiply so the white drops into the grey */
   .about-saint{height:2.6em;width:auto;flex:none;filter:invert(1) brightness(1.05);mix-blend-mode:multiply}
 
