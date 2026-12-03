@@ -32,6 +32,10 @@ content:
       - name: image_alt
         label: Picture description (for screen readers and Google)
         type: string
+      - name: badge
+        label: Badge in the corner (optional)
+        description: "For example the opponent's badge. A PNG with a transparent background looks best. Leave empty for the Sunderland badge."
+        type: image
       - name: image_fit
         label: Picture fit
         type: select

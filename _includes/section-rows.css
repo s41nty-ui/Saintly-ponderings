@@ -52,6 +52,6 @@
   @media (max-width:480px){.sec-title--icon:has(.kicker-right){font-size:min(6vw,20px)}.sec-page h1.sec-title--icon:has(.kicker-right){font-size:min(6vw,26px)}}
   /* optional small badge in the corner of each article's box */
   .row{position:relative}
-  .row-badge{position:absolute;top:14px;right:18px;width:auto;height:48px}
+  .row-badge{position:absolute;top:14px;right:18px;width:auto;height:48px;max-width:60px;object-fit:contain;object-position:right center}
   .row:has(.row-badge) h3,.row:has(.row-badge) h3 + .meta{padding-right:60px}
   @media (max-width:899px){.row-badge{top:14px;right:16px;height:40px}.row:has(.row-badge) h3{padding-right:16px}}
