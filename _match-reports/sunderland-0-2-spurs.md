@@ -5,6 +5,7 @@ image: >-
   /brand_assets/raised-red-card-icon-icon-cartoon-style-isolated-vector-illustration-88302959
   (1).jpg
 image_alt: Thomas Meunier red card
+badge: /brand_assets/spurs-badge.png
 image_fit: Fill the frame
 heading: VAR giveth and VAR taketh away
 text_image_size: Full width

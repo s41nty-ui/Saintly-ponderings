@@ -34,7 +34,7 @@ content:
         type: string
       - name: badge
         label: Badge in the corner (optional)
-        description: "For example the opponent's badge. A PNG with a transparent background looks best. Leave empty for the Sunderland badge."
+        description: "For example the opponent's badge. A PNG with a transparent background looks best. Leave empty for no badge."
         type: image
       - name: image_fit
         label: Picture fit
