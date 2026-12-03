@@ -265,6 +265,7 @@
       <h2 class="sec-title sec-title--icon">
         <img class="kicker kicker-img" src="{{ s.icon | uri_escape }}" alt="" aria-hidden="true">
         <span>{{ s.name | escape }}</span>
+        {%- if s.icon_right and s.icon_right != "" %}<img class="kicker-right" src="{{ s.icon_right | uri_escape }}" alt="" aria-hidden="true">{% endif %}
       </h2>
       {%- if s.sub and s.sub != "" %}
       <p class="sec-sub">{{ s.sub | escape }}</p>

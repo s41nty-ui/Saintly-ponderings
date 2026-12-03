@@ -4,6 +4,7 @@ sections:
   - name: Match Reports
     sub: Viewed through red & white eyes behind beer goggles
     icon: /brand_assets/match-reports-figure.webp
+    icon_right: /brand_assets/safc-badge.png
     grey: true
     all: All match reports
     back: Back to all match reports

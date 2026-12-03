@@ -252,6 +252,9 @@ content:
           - name: icon
             label: Logo beside the heading
             type: image
+          - name: icon_right
+            label: Second logo, to the right of the heading (optional)
+            type: image
           - name: grey
             label: Grey background
             type: boolean

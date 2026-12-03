@@ -115,6 +115,7 @@
       <h1 class="sec-title{% if s.icon and s.icon != '' %} sec-title--icon{% endif %}">
         {%- if s.icon and s.icon != "" %}<img class="kicker kicker-img{% if s.icon_invert %} kicker-invert{% endif %}" src="{{ s.icon | uri_escape }}" alt="" aria-hidden="true">{% endif %}
         <span>{{ s.name | default: "Links" | escape }}</span>
+        {%- if s.icon_right and s.icon_right != "" %}<img class="kicker-right" src="{{ s.icon_right | uri_escape }}" alt="" aria-hidden="true">{% endif %}
       </h1>
       {%- if s.sub and s.sub != "" %}
       <p class="sec-sub">{{ s.sub | escape }}</p>

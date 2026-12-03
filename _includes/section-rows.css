@@ -46,3 +46,7 @@
   @media (min-width:900px){.row-feature{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.row-feature .row-pic{margin:0}}
   /* Desktop: a row with nothing more to read has no arrow and no link */
   @media (min-width:900px){.row.no-overflow{pointer-events:none;cursor:default}.row.no-overflow > svg{visibility:hidden}}
+  /* optional second logo to the right of a heading, spaced to match the figure on the left */
+  .sec-title--icon .kicker-right{width:auto;height:2.1em;margin:-.4em 0 -.4em 1.18em;flex:none}
+  .sec-page .sec-title--icon .kicker-right{margin-left:.95em}
+  @media (max-width:480px){.sec-title--icon:has(.kicker-right){font-size:min(6vw,20px)}.sec-page h1.sec-title--icon:has(.kicker-right){font-size:min(6vw,26px)}}
