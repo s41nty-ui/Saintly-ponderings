@@ -255,6 +255,9 @@ content:
           - name: icon_right
             label: Second logo, to the right of the heading (optional)
             type: image
+          - name: row_badge
+            label: Small badge on each article's box (optional)
+            type: image
           - name: grey
             label: Grey background
             type: boolean
