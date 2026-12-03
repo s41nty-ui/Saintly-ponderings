@@ -6,6 +6,7 @@ image_alt: "Scoreboard: Sunderland 0, Dinamo Zagreb 2, full time, UEFA Europa
   League league stage, Thursday 5 November 2026. Goals from L. Stojković (22nd
   minute) and D. Beljo (39th minute, assisted by Stojković). Venue Stadium of
   Light, attendance 44,269."
+badge: /brand_assets/zagreb-badge.png
 image_fit: Show the whole picture
 heading: Booze not Boos!
 image_position: 50% 50%

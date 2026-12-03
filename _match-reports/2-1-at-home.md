@@ -6,6 +6,7 @@ image_alt: >-
   Scoreboard: Sunderland 1, Chelsea 0, full time, Premier League, Sunday 8
   November 2026. E. Le Fée scored a 36th-minute penalty. Venue Stadium of Light,
   attendance 46,388.
+badge: /brand_assets/chelsea-badge.png
 image_fit: Show the whole picture
 heading: Well that was fun!
 text_image_size: Full width

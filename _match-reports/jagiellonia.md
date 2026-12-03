@@ -3,6 +3,7 @@ title: Sunderland 1 – 1 Jagiellonia Białystok
 date: 2026-11-26
 image: /brand_assets/tshirts-blurred.jpg
 image_alt: "Four friends in a pub wearing black Mackem in Milan and Milano T-shirts, faces blurred"
+badge: /brand_assets/jagiellonia-badge.png
 image_fit: Fill the frame
 heading: Got wa t-shirts!
 text_image_size: Full width
