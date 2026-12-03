@@ -334,6 +334,7 @@
     <p style="margin:20px 0 0">&copy; 2026 Saintly Ponderings. All rights reserved.</p>
     <p class="links" style="margin:6px 0 0">{%- for x in site.data.sections.sections %}{%- if site[x.collection].size > 0 %}<a href="/{{ x.collection }}/">{{ x.name | escape }}</a><span style="margin:0 10px;color:#bbb">|</span>{%- endif %}{%- endfor %}{%- if site.data.links.links.size > 0 %}<a href="/favourites/">{{ site.data.links.name | default: "Links" | escape }}</a><span style="margin:0 10px;color:#bbb">|</span>{%- endif %}<a href="#about">About</a>{%- if site.web3forms_key != "" %}<span style="margin:0 10px;color:#bbb">|</span><a href="/contact/">Contact</a>{%- endif %}</p>
     <p style="margin:10px 0 0"><a href="https://philipsaint.com/" style="color:var(--red)">philipsaint.com</a></p>
+    {% include privacy-note.html %}
   </div>
 </footer>
 
