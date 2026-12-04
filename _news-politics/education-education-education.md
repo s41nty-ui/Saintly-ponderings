@@ -22,8 +22,8 @@ Oh no she didn't.
 
 Kemi was in fact a Software Engineer. I was one of them after a 2 day COBOL course. They used to call it being a Computer Programmer. She did that for a couple of years and abandoned that prestigious profession to become a Systems Analyst. I was one of them as well! Programming is cooler imho.
 
-So Kemi was not an Engineer in the sense non IT people know. Absolute nonsense. She has some front. My God, if I declared to my Engineer mates I was also an Engineer I would face some ridicule.
+So Kemi was not an Engineer, although I admire her front. My God, the ridicule I would face if I declared to my Engineer mates I was also an Engineer.
 
-The non IT politicians are missing a trick. They could have some fun.
+The opposition politicians are really missing a trick, as she mentions this a lot. They could have a lot of fun when she declares - I am a Engineer, I know how things work. Absolute tosh!
 
-I'd love to see her CV. Bet her A levels results aren't on there. She's probably put world leader and one of the most influential figures in modern politics.
+I'd love to see her CV. Bet her A levels results aren't on there. She's probably put world leader and one of the most influential figures of the 21st century.
