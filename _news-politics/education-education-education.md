@@ -10,7 +10,7 @@ heading: Kemi is an Engineer LOL, so am I
 text_image_size: Full width
 image_position: 50% 70%
 ---
-PMQs  was entertaining as Andy defended the curriculum changes and his Education for ALL inititaive.
+PMQs  was entertaining as Andy defended the curriculum changes and his Education for ALL initiative.
 
 Kemi Badenoch, who becoming more idiotic with every day Andy Burnham is in office, reckons it's evil. 
 
