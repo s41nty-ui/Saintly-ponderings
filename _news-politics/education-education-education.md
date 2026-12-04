@@ -12,7 +12,7 @@ image_position: 50% 70%
 ---
 PMQs  was entertaining as Andy defended the curriculum changes and his Education for All initiative.
 
-Kemi Badenoch, who is becoming more idiotic with every day Andy Burnham is in office, reckons it's evil. 
+Kemi Badenoch, who is becoming more idiotic with every day Andy Burnham is in office, reckons it's evil. Yes, evil.
 
 It will hold people back, she cries, so they'll only be fit to become Labour MPs! The NEETs are a Labour problem, not the education system.
 
