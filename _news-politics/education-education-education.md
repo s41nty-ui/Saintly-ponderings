@@ -14,7 +14,7 @@ PMQs  was entertaining as Andy defended the curriculum changes and his Education
 
 Kemi Badenoch, who is becoming more idiotic with every day Andy Burnham is in office, reckons it's evil. Yes, evil.
 
-It will hold people back, she cries, so they'll only be fit to become Labour MPs! The NEETs are a Labour problem, not the education system.
+It will hold people back, she cries, so they'll only be fit to become Labour MPs! The NEETs are a Labour problem, not the education system (btw it would be some going to create 1 million NEETs in only 2 years in office).
 
 Engineering, she scoffs, you don't need to learn that at school. She proudly pronounces she was an Engineer and learned her trade after school.
 
@@ -24,6 +24,6 @@ Kemi was in fact a Software Engineer. I was one of them after a 2 day COBOL cour
 
 So Kemi was not an Engineer, although I admire her front. My God, the ridicule I would face if I declared to my Engineer mates I was also an Engineer.
 
-The opposition politicians are really missing a trick, as she mentions this a lot. They could have a lot of fun when she declares - I am a Engineer, I know how things work. Absolute tosh!
+The opposition politicians are really missing a trick, as she mentions this a lot. They could have a lot of fun when she declares - I am a Engineer, I know how things work. Absolute tosh! 
 
 I'd love to see her CV. Bet her A levels results aren't on there. She's probably put world leader and one of the most influential figures of the 21st century.
