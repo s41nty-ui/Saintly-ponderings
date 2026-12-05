@@ -26,4 +26,6 @@ So Kemi was not an Engineer, although I admire her front. My God, the ridicule I
 
 The opposition politicians are really missing a trick, as she mentions this a lot. They could have a lot of fun when she declares - I am a Engineer, I know how things work. Absolute tosh! 
 
-I'd love to see her CV. Bet her A levels results aren't on there. She's probably put world leader and one of the most influential figures of the 21st century.
+I'd love to see her CV. No doubt she's a world leader and one of the most influential figures of the 21st century. 
+
+Bet her A level results aren't on there.
