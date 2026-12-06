@@ -2,7 +2,7 @@
 title: Liverpool 2 - 1 Sunderland
 date: 2026-12-02
 image: /brand_assets/IMG-20261203-WA0004.jpg
-image_alt: Linesman and VAR do their bit
+image_alt: Nothing to see here
 image_fit: Fill the frame
 heading: We was robbed
 text_image_size: Full width
