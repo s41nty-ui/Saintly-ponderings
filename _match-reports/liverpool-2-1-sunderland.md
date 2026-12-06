@@ -1,12 +1,13 @@
 ---
 title: Liverpool 2 - 1 Sunderland
 date: 2026-12-02
-image: /brand_assets/IMG-20261203-WA0004.jpg
+image: /brand_assets/liverpool-var-penalty.jpg
 image_alt: Nothing to see here
-image_fit: Fill the frame
+image_fit: Show the whole picture
 heading: We was robbed
 text_image_size: Full width
-image_position: 62% 30%
+image_position: 50% 50%
+image_background: "#181818"
 ---
 I wasn't there but we played very well on the telly. 
 
