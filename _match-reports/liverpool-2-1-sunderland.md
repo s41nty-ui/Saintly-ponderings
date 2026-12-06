@@ -17,3 +17,5 @@ We should pick up points if we carry on like that.
 Blind linesman aside, we should have had a penalty, not shown on BBC. Are injustices against us on their taboo list along with criticism of Israel?
 
 Anyway, bring on the Dorty Mags.
+
+![Result: Liverpool 2, Sunderland 1. Wirtz 9 minutes and Barcola 90+5 for Liverpool, Isidor 33 minutes for Sunderland. Anfield, attendance 60,417](/brand_assets/liverpool%20result.png)
