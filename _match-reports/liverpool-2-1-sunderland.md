@@ -3,17 +3,17 @@ title: Liverpool 2 - 1 Sunderland
 date: 2026-12-02
 image: /brand_assets/liverpool-var-penalty.jpg
 image_alt: Nothing to see here
+badge: /brand_assets/liverpool-badge.png
 image_fit: Show the whole picture
 heading: We was robbed
 text_image_size: Full width
 image_position: 50% 50%
 image_background: "#181818"
-badge: /brand_assets/liverpool-badge.png
 ---
 I wasn't there but we played very well on the telly. 
 
 We should pick up points if we carry on like that.
 
-Should have had a penalty, not shown on BBC. Are we on their taboo list along with refusing to criticise Israel?
+Should have had a penalty, not shown on BBC. Are we on their taboo list along with their refusal to criticise Israel?
 
 Anyway, bring on the Dorty Mags
