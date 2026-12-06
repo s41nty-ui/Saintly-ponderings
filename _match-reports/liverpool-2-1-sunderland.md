@@ -2,7 +2,7 @@
 title: Liverpool 2 - 1 Sunderland
 date: 2026-12-02
 image: /brand_assets/liverpool-var-penalty.jpg
-image_alt: Nothing to see here
+image_alt: VAR lineman robbed Sunderland
 badge: /brand_assets/liverpool-badge.png
 image_fit: Show the whole picture
 heading: We was robbed
