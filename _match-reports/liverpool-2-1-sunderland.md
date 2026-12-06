@@ -14,6 +14,6 @@ I wasn't there but we played very well on the telly.
 
 We should pick up points if we carry on like that.
 
-Blind linesman aside, we should have had a penalty, not shown on BBC. Are we on their taboo list along with refusal to criticise Israel?
+Blind linesman aside, we should have had a penalty, not shown on BBC. Are injustices against us on their taboo list along with refusal to criticise Israel?
 
 Anyway, bring on the Dorty Mags
