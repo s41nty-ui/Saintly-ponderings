@@ -16,4 +16,4 @@ We should pick up points if we carry on like that.
 
 Blind linesman aside, we should have had a penalty, not shown on BBC. Are injustices against us on their taboo list along with criticism of Israel?
 
-Anyway, bring on the Dorty Mags
+Anyway, bring on the Dorty Mags.
