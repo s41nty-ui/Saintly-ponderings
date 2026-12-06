@@ -10,3 +10,4 @@ heading: Should we and could we?
 text_image_size: Full width
 image_position: 50% 20%
 ---
+To be fair, we already tax the rich. Should we try to squeeze more out of them in the light of our crumbling public services.?
