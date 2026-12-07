@@ -2,10 +2,16 @@
 title: Dirty Mags 0 - 1 Sunderland
 date: 2026-12-07
 image: /brand_assets/driving-hume.jpg
-image_alt: "Driving Hume for Christmas: a Sunderland player in a Santa hat riding a sleigh pulled by reindeer past the Stadium of Light"
+image_alt: >-
+  Driving Hume for Christmas: a Sunderland player in a Santa hat riding a sleigh
+  pulled by reindeer past the Stadium of Light
+badge: /brand_assets/ftm-badge.png
 image_fit: Show the whole picture
+heading: Lock up yer horses...
 text_image_size: Full width
 image_position: 50% 50%
 image_background: "#141414"
-badge: /brand_assets/ftm-badge.png
 ---
+The richest club in the world failed to beat a very depleted Sunderland team.
+
+There'll be a lot of sobs on the Tyne.
