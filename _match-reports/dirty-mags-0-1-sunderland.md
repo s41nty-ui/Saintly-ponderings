@@ -1,7 +1,7 @@
 ---
 title: Dirty Mags 0 - 1 Sunderland
 date: 2026-12-06
-image: /brand_assets/driving-hume-trai.jpg
+image: /brand_assets/driving-hume-tash.jpg
 image_alt: >-
   Driving Hume for Christmas: a Sunderland player in a Santa hat riding a sleigh
   pulled by reindeer past the Stadium of Light
