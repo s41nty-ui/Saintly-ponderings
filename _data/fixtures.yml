@@ -81,3 +81,93 @@ fixtures:
     home: false
     competition: Premier League
     venue: Tottenham Hotspur Stadium
+  - date: "2027-02-06"
+    time: "15:00"
+    opponent: Aston Villa
+    home: true
+    competition: Premier League
+    venue: Stadium of Light
+  - date: "2027-02-10"
+    time: "20:00"
+    opponent: Hull City
+    home: false
+    competition: Premier League
+    venue: MKM Stadium, Hull
+  - date: "2027-02-20"
+    time: "15:00"
+    opponent: Everton
+    home: true
+    competition: Premier League
+    venue: Stadium of Light
+  - date: "2027-02-27"
+    time: "15:00"
+    opponent: Crystal Palace
+    home: false
+    competition: Premier League
+    venue: Selhurst Park
+  - date: "2027-03-03"
+    time: "20:00"
+    opponent: Manchester United
+    home: true
+    competition: Premier League
+    venue: Stadium of Light
+  - date: "2027-03-13"
+    time: "15:00"
+    opponent: Brentford
+    home: true
+    competition: Premier League
+    venue: Stadium of Light
+  - date: "2027-03-20"
+    time: "15:00"
+    opponent: Arsenal
+    home: false
+    competition: Premier League
+    venue: Emirates Stadium
+  - date: "2027-04-10"
+    time: "15:00"
+    opponent: Ipswich Town
+    home: true
+    competition: Premier League
+    venue: Stadium of Light
+  - date: "2027-04-17"
+    time: "15:00"
+    opponent: Fulham
+    home: false
+    competition: Premier League
+    venue: Craven Cottage
+  - date: "2027-04-24"
+    time: "15:00"
+    opponent: Nottingham Forest
+    home: false
+    competition: Premier League
+    venue: City Ground
+  - date: "2027-05-01"
+    time: "15:00"
+    opponent: Newcastle United
+    home: true
+    competition: Premier League
+    venue: Stadium of Light
+  - date: "2027-05-08"
+    time: "15:00"
+    opponent: Brighton & Hove Albion
+    home: false
+    competition: Premier League
+    venue: American Express Stadium
+  - date: "2027-05-15"
+    time: "15:00"
+    opponent: AFC Bournemouth
+    home: true
+    competition: Premier League
+    venue: Stadium of Light
+  - date: "2027-05-23"
+    time: "15:00"
+    opponent: Leeds United
+    home: false
+    competition: Premier League
+    venue: Elland Road
+  - date: "2027-05-30"
+    time: "16:00"
+    opponent: Manchester City
+    home: true
+    competition: Premier League
+    venue: Stadium of Light
