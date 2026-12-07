@@ -510,11 +510,19 @@
       shadow.setAttribute('rx', f1(44 + 4 * Math.cos(2 * ph)));
       scarf(nx, ny + 6 + bob, t);
     }
-    var W = 0, H = 0, scale = 1, x = 0, ph = 0, t = 0, last = 0, raf = 0, visible = true;
+    var W = 0, H = 0, ground = 0, scale = 1, x = 0, ph = 0, t = 0, last = 0, raf = 0, visible = true;
     function resize() {
       var b = svg.getBoundingClientRect(); W = b.width; H = b.height;
+      // feet near the bottom of the hero, but never below the bottom of the screen when the page first opens
+      var onScreen = innerHeight - (b.top + (window.scrollY || 0)) - 28;
+      ground = Math.max(H * .62, Math.min(H - 24, onScreen));
       svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-      scale = Math.max(.4, Math.min(1, H * .42 / 330, W * .42 / 330));
+      scale = Math.min(1, H * .42 / 330, W * .42 / 330);
+      // on short screens (under 800px tall), shrink him so his halo stays below the headline (he stands about 330 units tall);
+      // large screens keep him full size
+      var h1 = svg.parentNode.querySelector('h1');
+      if (h1 && innerHeight < 800) scale = Math.min(scale, (ground - (h1.getBoundingClientRect().bottom - b.top) - 16) / 330);
+      scale = Math.max(.3, scale);
       if (!x || still) x = still ? W * .72 : W * .08;
       if (still) place();
     }
@@ -526,7 +534,7 @@
       pose(ph, t); place();
       if (visible && !document.hidden) raf = requestAnimationFrame(frame);
     }
-    function place() { fig.setAttribute('transform', 'translate(' + f1(x) + ' ' + f1(H * .86 - 140 * scale) + ') scale(' + scale.toFixed(3) + ')'); }   // feet 14% up from the bottom
+    function place() { fig.setAttribute('transform', 'translate(' + f1(x) + ' ' + f1(ground - 140 * scale) + ') scale(' + scale.toFixed(3) + ')'); }
     function start() { if (still) return; if (!raf && visible && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } }
     pose(0, 0); resize(); start();
     if ('ResizeObserver' in window) new ResizeObserver(resize).observe(svg);
