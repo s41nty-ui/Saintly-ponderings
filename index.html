@@ -518,11 +518,11 @@
       ground = Math.max(H * .62, Math.min(H - 24, onScreen));
       svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
       scale = Math.min(1, H * .42 / 330, W * .42 / 330);
-      // on short screens (under 800px tall), shrink him so his halo stays below the headline (he stands about 330 units tall);
+      // on short screens (under 800px tall), shrink him so his halo only just reaches the headline's last line (he stands about 330 units tall);
       // large screens keep him full size
       var h1 = svg.parentNode.querySelector('h1');
-      if (h1 && innerHeight < 800) scale = Math.min(scale, (ground - (h1.getBoundingClientRect().bottom - b.top) - 16) / 330);
-      scale = Math.max(.3, scale);
+      if (h1 && innerHeight < 800) scale = Math.min(scale, (ground - (h1.getBoundingClientRect().bottom - b.top) + 40) / 330);
+      scale = Math.max(.45, scale);
       if (!x || still) x = still ? W * .72 : W * .08;
       if (still) place();
     }
