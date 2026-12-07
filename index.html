@@ -467,7 +467,7 @@
     var svg = document.querySelector('.walker');
     if (!svg) return;
     var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var NS = 'http://www.w3.org/2000/svg', RED = '#f50111', WHITE = '#f6efe9';
+    var NS = 'http://www.w3.org/2000/svg', RED = '#f50111', WHITE = '#f6efe9', INK = '#141414';
     function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
     function rad(d) { return d * Math.PI / 180; }
     var THIGH = 72, SHIN = 70, TORSO = 98, UPPER = 50, LOWER = 46, FOOT = 18, LEAN = 7;
@@ -497,10 +497,14 @@
       var N = 12, pts = [], s = '', i;
       for (i = 0; i <= N; i++) { var k = i / N; pts.push([x0 - i * 9, y0 + i * 1.4 + Math.sin(t * 9 - i * .75) * 6 * k + 3 * k * k]); }
       for (i = 0; i < N; i++) s += '<line x1="' + f1(pts[i][0]) + '" y1="' + f1(pts[i][1]) + '" x2="' + f1(pts[i + 1][0]) + '" y2="' + f1(pts[i + 1][1]) + '" stroke="' + (Math.floor(i / 2) % 2 ? WHITE : RED) + '"/>';
+      for (i = 3; i < N; i += 4) {   // a thin black line splitting each white band in two, as on the logo
+        var dx = pts[i + 1][0] - pts[i - 1][0], dy = pts[i + 1][1] - pts[i - 1][1], l = Math.hypot(dx, dy) || 1, nxp = -dy / l * 5.5, nyp = dx / l * 5.5;
+        s += '<line x1="' + f1(pts[i][0] - nxp) + '" y1="' + f1(pts[i][1] - nyp) + '" x2="' + f1(pts[i][0] + nxp) + '" y2="' + f1(pts[i][1] + nyp) + '" stroke="' + INK + '" stroke-width="2.2"/>';
+      }
       var ex = pts[N][0], ey = pts[N][1];
       for (var f = -2; f <= 2; f++) s += '<line x1="' + f1(ex) + '" y1="' + f1(ey + f * 2.6) + '" x2="' + f1(ex - 13 - Math.abs(f)) + '" y2="' + f1(ey + f * 4 + Math.sin(t * 11 + f) * 2.5) + '" stroke="' + RED + '" stroke-width="2"/>';
       scarfG.innerHTML = s;
-      knot.innerHTML = '<rect x="' + f1(x0 - 4) + '" y="' + f1(y0 - 8) + '" width="22" height="14" rx="6" fill="' + RED + '"/><rect x="' + f1(x0 + 3) + '" y="' + f1(y0 - 8) + '" width="6" height="14" fill="' + WHITE + '"/>';
+      knot.innerHTML = '<rect x="' + f1(x0 - 4) + '" y="' + f1(y0 - 8) + '" width="22" height="14" rx="6" fill="' + RED + '"/><rect x="' + f1(x0 + 3) + '" y="' + f1(y0 - 8) + '" width="6" height="14" fill="' + WHITE + '"/><rect x="' + f1(x0 + 5.1) + '" y="' + f1(y0 - 8) + '" width="1.8" height="14" fill="' + INK + '"/>';
     }
     function pose(ph, t) {
       var bob = -4 * Math.cos(2 * ph), nx = Math.sin(rad(LEAN)) * TORSO, ny = -Math.cos(rad(LEAN)) * TORSO;
