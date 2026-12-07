@@ -522,12 +522,11 @@
       var onScreen = innerHeight - (b.top + (window.scrollY || 0)) - 28;
       ground = Math.max(H * .62, Math.min(H - 24, onScreen));
       svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-      // desktops (900px wide or more): up to 62% of the hero's height; phones: up to 70% of the width
-      scale = W >= 900 ? Math.min(1.7, H * .62 / 330) : Math.min(1, H * .42 / 330, W * (W < 700 ? .7 : .42) / 330);
-      // on short screens (under 800px tall), shrink him so his halo only just reaches the headline's last line (he stands about 330 units tall);
-      // large screens keep him full size
+      // desktops (900px wide or more): up to 62% of the hero's height, or 52% on short laptop screens; phones: up to 70% of the width
+      scale = W >= 900 ? Math.min(1.7, H * (innerHeight < 800 ? .52 : .62) / 330) : Math.min(1, H * .42 / 330, W * (W < 700 ? .7 : .42) / 330);
+      // on short phone and tablet screens (under 800px tall), shrink him so his halo only just reaches the headline's last line (he stands about 330 units tall)
       var h1 = svg.parentNode.querySelector('h1');
-      if (h1 && innerHeight < 800) scale = Math.min(scale, (ground - (h1.getBoundingClientRect().bottom - b.top) + 40) / 330);
+      if (h1 && innerHeight < 800 && W < 900) scale = Math.min(scale, (ground - (h1.getBoundingClientRect().bottom - b.top) + 40) / 330);
       scale = Math.max(.45, scale);
       if (!x || still) x = still ? W * .72 : W * .08;
       if (still) place();
