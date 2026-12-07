@@ -31,7 +31,7 @@
   .fx-ha{font-size:13px;font-weight:600;line-height:1.7;padding:0 10px;border-radius:99px;border:1.5px solid var(--red);color:var(--red);white-space:nowrap}
   .fx-ha.home{background:var(--red);color:#fff}
   .fx-note{margin:14px 0 0;font-size:14px;color:var(--slate);text-align:center}
-  @media (max-width:600px){.fx-list li{grid-template-columns:minmax(0,1fr) auto}.fx-d{grid-column:1/-1}.fx-tag{margin:6px 0 0}}
+  @media (max-width:600px){.fx-list li{grid-template-columns:minmax(0,1fr) auto}.fx-d{grid-column:1/-1}}
   @media (prefers-reduced-motion:no-preference){.fx-num.tick{animation:fx-pop .45s var(--spring)}@keyframes fx-pop{0%{transform:translateY(-6%);opacity:.55}100%{transform:none;opacity:1}}}
 </style>
 <div class="fx" id="fx">
@@ -43,6 +43,7 @@
 <script>
   (function () {
     var FIX = {{ site.data.fixtures.fixtures | jsonify }} || [];
+    var LIMIT = {{ include.limit | default: 0 }};   // the homepage shows only the next few games after the countdown
     var MATCH_MS = 115 * 60 * 1000;   // roughly how long a game lasts, so "Game on" shows during it
     // UK clock time to a moment in time, whatever the clocks are doing (GMT or BST)
     function ukOffset(ms) {
@@ -72,6 +73,7 @@
         ? '<div class="fx-live" role="status">Game on. Ha’way the lads!</div><p class="fx-kick">Kicked off at ' + time(f.t) + ' UK time.</p>'
         : '<div class="fx-clock" role="timer">' + ['days', 'hours', 'minutes', 'seconds'].map(function (u) { return '<div class="fx-cell"><span class="fx-num" data-u="' + u + '">0</span><span class="fx-unit">' + u + '</span></div>'; }).join('') + '</div><p class="fx-kick">Kick-off ' + day(f.t) + ' at ' + time(f.t) + ' UK time</p>');
       var rest = list.filter(function (x) { return x.t > f.t; });
+      if (LIMIT) rest = rest.slice(0, LIMIT);
       afterH.hidden = !rest.length;
       ol.innerHTML = rest.map(function (x) { return '<li><span class="fx-d">' + day(x.t) + '<small>' + time(x.t) + '</small></span><span class="fx-o">' + (x.home ? '' : 'at ') + esc(x.opp) + '<small>' + esc(x.comp) + (x.venue ? ', ' + esc(x.venue) : '') + '</small></span><span class="fx-ha ' + (x.home ? 'home' : '') + '">' + (x.home ? 'Home' : 'Away') + '</span></li>'; }).join('');
     }

@@ -294,6 +294,24 @@
   </section>
 {%- endif %}
 
+{%- comment %} Fixtures: countdown to the next game and the three after it; the whole season is on /fixtures/ (_data/fixtures.yml) {% endcomment %}
+{%- assign F = site.data.fixtures %}
+{%- if F.fixtures.size > 0 %}
+  <section id="fixtures" class="sec">
+    <div class="wrap">
+      <h2 class="sec-title{% if F.icon and F.icon != "" %} sec-title--icon{% endif %}">
+        {%- if F.icon and F.icon != "" %}<img class="kicker kicker-img" src="{{ F.icon | uri_escape }}" alt="" aria-hidden="true">{% endif %}
+        <span>{{ F.name | default: "Fixtures" | escape }}</span>
+      </h2>
+      {%- if F.sub and F.sub != "" %}
+      <p class="sec-sub">{{ F.sub | escape }}</p>
+      {%- endif %}
+      {% include fixtures.html limit=3 %}
+      <div class="more"><a class="btn" href="/fixtures/">All fixtures</a></div>
+    </div>
+  </section>
+{%- endif %}
+
 {%- comment %} About: edited in Pages CMS (_data/about.yml) {% endcomment %}
 {%- assign ab = site.data.about %}
   <section id="about" class="sec">
