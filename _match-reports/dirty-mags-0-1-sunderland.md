@@ -14,4 +14,6 @@ image_background: "#141414"
 ---
 The richest club in the world failed to beat a very depleted Sunderland team.
 
-There'll be a lot of sobs on the Tyne.
+Proper derby mind, intense.
+
+You can hear them crying on on the Tyne...
