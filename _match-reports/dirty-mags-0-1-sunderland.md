@@ -17,3 +17,5 @@ Proper derby, intense.
 However, the richest club in the world failed to beat a very depleted Sunderland team.
 
 You can hear them crying on on the Tyne...
+
+![](/brand_assets/dirttymags.png)
