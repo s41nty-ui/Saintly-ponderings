@@ -20,7 +20,7 @@ A majority requires 61 of the Knesset’s 120 seats, so we have an impasse.
 
 Eisenkot refuses to work under Netanyahu so a coalition between them that would take control is out of the question. At this point both refuse to make a deal with Arabs, perish the thought! 
 
-According to [**BBC News,**](https://www.bbc.co.uk/news/articles/c862pnqlx73wo), to form a government Eisenkot needs a deal with with Arab parties, or the ultra-Orthodox parties. That is not without challenges.  
+According to [**BBC News,**](https://www.bbc.co.uk/news/articles/c862pnqlx73wo) to form a government Eisenkot needs a deal with with Arab parties, or the ultra-Orthodox parties. That is not without challenges.  
 
 Eisenkot might have to make a choice between the devil and, er, Arabs.
 
