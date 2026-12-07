@@ -12,8 +12,8 @@ text_image_size: Full width
 image_position: 50% 50%
 image_background: "#141414"
 ---
-The richest club in the world failed to beat a very depleted Sunderland team.
+Proper derby, intense.
 
-Proper derby mind, intense.
+However, the richest club in the world failed to beat a very depleted Sunderland team.
 
 You can hear them crying on on the Tyne...
