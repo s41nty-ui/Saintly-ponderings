@@ -1,6 +1,6 @@
 ---
 title: Dirty Mags 0 - 1 Sunderland
-date: 2026-12-07
+date: 2026-12-06
 image: /brand_assets/driving-hume.jpg
 image_alt: >-
   Driving Hume for Christmas: a Sunderland player in a Santa hat riding a sleigh
