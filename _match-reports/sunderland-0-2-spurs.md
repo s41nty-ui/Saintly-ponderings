@@ -1,9 +1,7 @@
 ---
 title: Sunderland 0 - 2 Spurs
 date: 2026-11-29
-image: >-
-  /brand_assets/raised-red-card-icon-icon-cartoon-style-isolated-vector-illustration-88302959
-  (1).jpg
+image: /brand_assets/red-card.jpg
 image_alt: Thomas Meunier red card
 badge: /brand_assets/spurs-badge.png
 image_fit: Fill the frame

@@ -22,7 +22,8 @@
 <title>{{ s.name | escape }} | Saintly Ponderings</title>
 <meta name="description" content="{% if s.sub and s.sub != '' %}{{ s.sub | escape }}. {% endif %}{% if page.contact %}Send Philip Saint a message.{% elsif page.favourites %}Links to people and websites Philip Saint likes.{% elsif page.fixtures %}A countdown to Sunderland's next game, and the fixtures after it.{% else %}Every {{ s.name | escape }} article on Saintly Ponderings, Philip Saint's blog.{% endif %}">
 <link rel="canonical" href="https://philipsaint.com{{ page.url }}">
-<link rel="icon" type="image/png" href="/brand_assets/psaint_logo.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/brand_assets/favicon.png">
+<link rel="apple-touch-icon" href="/brand_assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Saintly Ponderings">
 <meta property="og:title" content="{{ s.name | escape }} | Saintly Ponderings">
@@ -88,7 +89,7 @@
 <header class="site-header">
   <div class="wrap hdr">
     <a href="/" class="brand" aria-label="Saintly Ponderings home">
-      <img src="/brand_assets/psaint_logo.png" alt="">
+      <img src="/brand_assets/psaint-logo-small.png" alt="">
       <span>Saintly Ponderings</span>
     </a>
     <nav aria-label="Main">

@@ -17,7 +17,7 @@ The Democrats will also block funding for wars and other things they don't like,
 
 Some Democrats are willing to cooperate with Trump to get stuff done, such as ending wars, changing immigration policy, improving medical services etc, and if that involves appealing to his ego so be it. It is a better option than waiting until 2029 for a change of president, whilst in the meantime Trump vetos every proposal.
 
-![](/brand_assets/Veto.png)
+![](/brand_assets/veto.jpg)
 
 Senator James Talarico said “If President Trump wants the same plaques and portraits and busts as LBJ, we can help make that a reality... We should make the final two years of his presidency the most productive of any presidency in American history".
 

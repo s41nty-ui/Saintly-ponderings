@@ -1,7 +1,7 @@
 ---
 title: "Kemi’s Star is Rising"
 date: 2026-11-10
-image: "/brand_assets/Kemi.png"
+image: "/brand_assets/kemi.jpg"
 image_alt: "Illustrated portrait of Kemi Badenoch on a yellow background"
 image_fit: "Fill the frame"
 image_position: "50% 25%"
