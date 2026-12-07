@@ -330,6 +330,54 @@ content:
             label: Short note (optional)
             type: string
 
+  - name: fixtures
+    label: "Fixtures (countdown page)"
+    type: file
+    path: _data/fixtures.yml
+    fields:
+      - name: name
+        label: Heading
+        type: string
+        required: true
+      - name: sub
+        label: Subheading (optional)
+        type: string
+      - name: icon
+        label: Logo beside the heading (optional)
+        type: image
+      - name: grey
+        label: Grey background
+        type: boolean
+      - name: fixtures
+        label: Games
+        description: "Any order: the page sorts them by date and counts down to the next one. Games already played drop off by themselves, so you can leave them or delete them."
+        type: object
+        list: true
+        fields:
+          - name: date
+            label: Date
+            type: date
+            required: true
+          - name: time
+            label: Kick-off time (UK time)
+            description: "24-hour clock, for example 15:00 or 19:45"
+            type: string
+            required: true
+          - name: opponent
+            label: Playing against
+            type: string
+            required: true
+          - name: home
+            label: Home game (at the Stadium of Light)
+            type: boolean
+          - name: competition
+            label: Competition
+            description: "For example Premier League, FA Cup third round"
+            type: string
+          - name: venue
+            label: Ground
+            type: string
+
   - name: about
     label: "About"
     type: file

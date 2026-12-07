@@ -1,0 +1,94 @@
+{%- comment %}
+  The Fixtures page body: a countdown to Sunderland's next game, then the games after it.
+  Fixtures come from _data/fixtures.yml (Pages CMS: "Fixtures"). Dates and times there are UK time.
+  The page moves on by itself: "Game on" for about two hours after kick-off, then the next game.
+{% endcomment %}
+<style>
+  .fx-next{position:relative;overflow:hidden;background:var(--dark);color:#fff;border-radius:12px;padding:clamp(22px,4vw,44px);box-shadow:0 1px 2px rgba(36,20,21,.2),0 18px 40px -12px rgba(36,20,21,.45)}
+  /* a red and white scarf stripe along the top edge */
+  .fx-next::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:repeating-linear-gradient(90deg,var(--red) 0 36px,#fff 36px 72px)}
+  .fx-comp{margin:6px 0 4px;font-size:15px;font-weight:600;color:#f6b3b8}
+  .fx-title{margin:0;font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;font-size:clamp(34px,6vw,64px);line-height:1;letter-spacing:-.01em;color:#fff}
+  .fx-title .v{color:#f6b3b8;font-weight:700}
+  .fx-where{margin:12px 0 0;font-size:16px;color:rgba(255,255,255,.78)}
+  .fx-tag{display:inline-block;margin-left:8px;padding:1px 10px;border-radius:99px;background:#fff;color:var(--dark);font-size:13px;font-weight:600;line-height:1.7;vertical-align:1px}
+  .fx-tag.away{background:var(--red);color:#fff}
+  .fx-clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.5vw,16px);margin-top:clamp(20px,3vw,34px)}
+  .fx-cell{background:#120909;border-radius:10px;padding:clamp(10px,2vw,20px) 4px clamp(8px,1.2vw,12px);text-align:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+  .fx-num{display:block;font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;font-size:clamp(48px,10vw,124px);line-height:.95;font-variant-numeric:tabular-nums;color:#fff}
+  .fx-cell:first-child .fx-num{color:var(--red)}
+  .fx-unit{display:block;margin-top:6px;font-size:clamp(12px,1.3vw,15px);font-weight:600;color:rgba(255,255,255,.6)}
+  .fx-kick{margin:18px 0 0;font-size:16px;color:rgba(255,255,255,.82)}
+  .fx-live{margin-top:clamp(20px,3vw,34px);padding:clamp(22px,4vw,40px);border-radius:10px;background:var(--red);text-align:center;font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;font-size:clamp(36px,7vw,80px);line-height:1}
+  .fx-after{margin:clamp(28px,4vw,44px) 0 4px;font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;font-size:clamp(24px,3vw,32px);color:var(--ink)}
+  .fx-list{list-style:none;margin:0;padding:0;background:#fff;border-radius:10px;box-shadow:0 1px 2px rgba(36,20,21,.08),0 10px 24px -12px rgba(36,20,21,.25)}
+  .fx-list li{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:4px 16px;align-items:baseline;padding:14px 18px;border-bottom:1px solid var(--line)}
+  .fx-list li:last-child{border-bottom:0}
+  .fx-d{font-weight:700;color:var(--ink);white-space:nowrap}
+  .fx-d small{display:block;font-weight:400;font-size:14px;color:var(--slate)}
+  .fx-o{font-weight:600;font-size:17px;color:var(--ink)}
+  .fx-o small{display:block;font-weight:400;font-size:14px;color:var(--slate)}
+  .fx-ha{font-size:13px;font-weight:600;line-height:1.7;padding:0 10px;border-radius:99px;border:1.5px solid var(--red);color:var(--red);white-space:nowrap}
+  .fx-ha.home{background:var(--red);color:#fff}
+  .fx-note{margin:14px 0 0;font-size:14px;color:var(--slate);text-align:center}
+  @media (max-width:600px){.fx-list li{grid-template-columns:minmax(0,1fr) auto}.fx-d{grid-column:1/-1}.fx-tag{margin:6px 0 0}}
+  @media (prefers-reduced-motion:no-preference){.fx-num.tick{animation:fx-pop .45s var(--spring)}@keyframes fx-pop{0%{transform:translateY(-6%);opacity:.55}100%{transform:none;opacity:1}}}
+</style>
+<div class="fx" id="fx">
+  <div class="fx-next" id="fx-next"><p class="fx-comp">Next game</p><p class="fx-title">Loading fixtures…</p></div>
+  <h2 class="fx-after" id="fx-after-h">After that</h2>
+  <ol class="fx-list" id="fx-list"></ol>
+  <p class="fx-note">Kick-off times are UK time. Dates and times can still move for TV, so check <a href="https://www.safc.com/" style="color:var(--red);text-decoration:underline;text-underline-offset:3px">safc.com</a> nearer the day.</p>
+</div>
+<script>
+  (function () {
+    var FIX = {{ site.data.fixtures.fixtures | jsonify }} || [];
+    var MATCH_MS = 115 * 60 * 1000;   // roughly how long a game lasts, so "Game on" shows during it
+    // UK clock time to a moment in time, whatever the clocks are doing (GMT or BST)
+    function ukOffset(ms) {
+      var p = {}; new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' }).formatToParts(new Date(ms)).forEach(function (x) { p[x.type] = +x.value; });
+      return Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute) - Math.floor(ms / 60000) * 60000;
+    }
+    function when(f) {
+      var d = String(f.date || '').slice(0, 10).split('-').map(Number), t = f.time, h = 15, m = 0;
+      if (typeof t === 'number') { h = Math.floor(t / 60); m = t % 60; }   // YAML can read an unquoted 15:00 as minutes
+      else if (t && /^\d{1,2}[:.]\d{2}/.test(String(t))) { var hm = String(t).split(/[:.]/); h = +hm[0]; m = +hm[1]; }
+      var guess = Date.UTC(d[0], d[1] - 1, d[2], h, m);
+      return guess - ukOffset(guess);
+    }
+    function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    function uk(ms, o) { o.timeZone = 'Europe/London'; return new Date(ms).toLocaleString('en-GB', o); }
+    function day(ms) { return uk(ms, { weekday: 'short', day: 'numeric', month: 'short' }); }
+    function time(ms) { return uk(ms, { hour: '2-digit', minute: '2-digit' }); }
+    var list = FIX.filter(function (f) { return f && f.date && f.opponent; }).map(function (f) { return { t: when(f), opp: f.opponent, home: !!f.home, comp: f.competition || '', venue: f.venue || '' }; })
+      .filter(function (f) { return !isNaN(f.t); }).sort(function (a, b) { return a.t - b.t; });
+    var next = document.getElementById('fx-next'), ol = document.getElementById('fx-list'), afterH = document.getElementById('fx-after-h'), shown;
+    function title(f) { return f.home ? 'Sunderland <span class="v">v</span> ' + esc(f.opp) : esc(f.opp) + ' <span class="v">v</span> Sunderland'; }
+    function build(f, now) {
+      shown = f;
+      if (!f) { next.innerHTML = '<p class="fx-comp">Next game</p><p class="fx-title">No more games listed yet</p><p class="fx-where">New fixtures will appear here once they are added.</p>'; ol.innerHTML = ''; afterH.hidden = true; return; }
+      var head = '<p class="fx-comp">' + esc(f.comp || 'Next game') + '</p><p class="fx-title">' + title(f) + '</p><p class="fx-where">' + esc(f.venue) + '<span class="fx-tag ' + (f.home ? '' : 'away') + '">' + (f.home ? 'Home' : 'Away') + '</span></p>';
+      next.innerHTML = head + (now >= f.t
+        ? '<div class="fx-live" role="status">Game on. Ha’way the lads!</div><p class="fx-kick">Kicked off at ' + time(f.t) + ' UK time.</p>'
+        : '<div class="fx-clock" role="timer">' + ['days', 'hours', 'minutes', 'seconds'].map(function (u) { return '<div class="fx-cell"><span class="fx-num" data-u="' + u + '">0</span><span class="fx-unit">' + u + '</span></div>'; }).join('') + '</div><p class="fx-kick">Kick-off ' + day(f.t) + ' at ' + time(f.t) + ' UK time</p>');
+      var rest = list.filter(function (x) { return x.t > f.t; });
+      afterH.hidden = !rest.length;
+      ol.innerHTML = rest.map(function (x) { return '<li><span class="fx-d">' + day(x.t) + '<small>' + time(x.t) + '</small></span><span class="fx-o">' + (x.home ? '' : 'at ') + esc(x.opp) + '<small>' + esc(x.comp) + (x.venue ? ', ' + esc(x.venue) : '') + '</small></span><span class="fx-ha ' + (x.home ? 'home' : '') + '">' + (x.home ? 'Home' : 'Away') + '</span></li>'; }).join('');
+    }
+    function tick() {
+      var now = Date.now(), f = null;
+      for (var i = 0; i < list.length; i++) if (now < list[i].t + MATCH_MS) { f = list[i]; break; }
+      var live = f && now >= f.t;
+      if (f !== shown || (live && next.querySelector('.fx-clock'))) build(f, now);
+      if (!f || live) return;
+      var s = Math.max(0, Math.floor((f.t - now) / 1000));
+      var parts = { days: Math.floor(s / 86400), hours: Math.floor(s % 86400 / 3600), minutes: Math.floor(s % 3600 / 60), seconds: s % 60 };
+      next.querySelectorAll('.fx-num').forEach(function (n) {
+        var v = String(parts[n.dataset.u]); if (n.dataset.u !== 'days' && v.length < 2) v = '0' + v;
+        if (n.textContent !== v) { n.textContent = v; n.classList.remove('tick'); void n.offsetWidth; n.classList.add('tick'); }
+      });
+      next.querySelector('.fx-clock').setAttribute('aria-label', parts.days + ' days, ' + parts.hours + ' hours, ' + parts.minutes + ' minutes until kick-off');
+    }
+    shown = undefined; tick(); setInterval(tick, 1000);
+  })();
+</script>

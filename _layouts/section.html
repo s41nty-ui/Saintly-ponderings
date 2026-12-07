@@ -9,6 +9,8 @@
   {%- assign s = site.data.contact -%}
 {%- elsif page.favourites -%}
   {%- assign s = site.data.links -%}
+{%- elsif page.fixtures -%}
+  {%- assign s = site.data.fixtures -%}
 {%- else -%}
   {%- assign s = site.data.sections.sections | where: "collection", page.section | first -%}
   {%- assign list = site[page.section] | sort: "date" | reverse -%}
@@ -18,7 +20,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ s.name | escape }} | Saintly Ponderings</title>
-<meta name="description" content="{% if s.sub and s.sub != '' %}{{ s.sub | escape }}. {% endif %}{% if page.contact %}Send Philip Saint a message.{% elsif page.favourites %}Links to people and websites Philip Saint likes.{% else %}Every {{ s.name | escape }} article on Saintly Ponderings, Philip Saint's blog.{% endif %}">
+<meta name="description" content="{% if s.sub and s.sub != '' %}{{ s.sub | escape }}. {% endif %}{% if page.contact %}Send Philip Saint a message.{% elsif page.favourites %}Links to people and websites Philip Saint likes.{% elsif page.fixtures %}A countdown to Sunderland's next game, and the fixtures after it.{% else %}Every {{ s.name | escape }} article on Saintly Ponderings, Philip Saint's blog.{% endif %}">
 <link rel="canonical" href="https://philipsaint.com{{ page.url }}">
 <link rel="icon" type="image/png" href="/brand_assets/psaint_logo.png">
 <meta property="og:type" content="website">
@@ -96,6 +98,7 @@
       {%- if site.data.links.links.size > 0 %}
       <a href="/favourites/"{% if page.favourites %} aria-current="page"{% endif %}>{{ site.data.links.name | default: "Links" | escape }}</a>
       {%- endif %}
+      {%- if site.data.fixtures %}<a href="/fixtures/"{% if page.fixtures %} aria-current="page"{% endif %}>Fixtures</a>{%- endif %}
       <a href="/#about">About</a>
       {%- if site.web3forms_key != "" %}<a href="/contact/"{% if page.contact %} aria-current="page"{% endif %}>Contact</a>{%- endif %}
     </nav>
@@ -122,6 +125,8 @@
       {%- endif %}
       {%- if page.contact %}
       {% if site.web3forms_key != "" %}{% include contact-form.html %}{% else %}<p class="empty">The contact form isn’t available yet.</p>{% endif %}
+      {%- elsif page.fixtures %}
+      {% include fixtures.html %}
       {%- elsif page.favourites %}
       {%- if s.links.size > 0 %}
       {% include linkbox.html %}

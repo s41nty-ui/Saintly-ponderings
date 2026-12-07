@@ -33,6 +33,7 @@
     {%- if site.data.links.links.size > 0 %}
     <a href="/favourites/"{% if page.favourites %} aria-current="page"{% endif %}>{{ site.data.links.name | default: "Links" | escape }}{{ chev }}</a>
     {%- endif %}
+    {%- if site.data.fixtures %}<a href="/fixtures/"{% if page.fixtures %} aria-current="page"{% endif %}>Fixtures{{ chev }}</a>{%- endif %}
     <a href="/#about">About{{ chev }}</a>
     {%- if site.web3forms_key != "" %}
     <a href="/contact/"{% if page.contact %} aria-current="page"{% endif %}>Contact{{ chev }}</a>

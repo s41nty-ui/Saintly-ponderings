@@ -211,6 +211,7 @@
       {%- if site.data.links.links.size > 0 %}
       <a href="/favourites/">{{ site.data.links.name | default: "Links" | escape }}</a>
       {%- endif %}
+      {%- if site.data.fixtures %}<a href="/fixtures/">Fixtures</a>{%- endif %}
       <a href="#about">About</a>
       {%- if site.web3forms_key != "" %}<a href="/contact/">Contact</a>{%- endif %}
     </nav>
@@ -234,6 +235,7 @@
     {%- if site.data.links.links.size > 0 %}
     <a href="/favourites/">{{ site.data.links.name | default: "Links" | escape }}</a>
     {%- endif %}
+    {%- if site.data.fixtures %}<a href="/fixtures/">Fixtures</a>{%- endif %}
     <a href="#about">About</a>
     {%- if site.web3forms_key != "" %}<a href="/contact/">Contact</a>{%- endif %}
   </div>
@@ -323,7 +325,7 @@
       <span style="font-family:'Big Shoulders Display',Impact,sans-serif;font-size:24px;font-weight:800;color:#fff">Saintly Ponderings</span>
     </a>
     <p style="margin:20px 0 0">&copy; 2026 Saintly Ponderings. All rights reserved.</p>
-    <p class="links" style="margin:6px 0 0">{%- for x in site.data.sections.sections %}{%- if site[x.collection].size > 0 %}<a href="/{{ x.collection }}/">{{ x.name | escape }}</a><span style="margin:0 10px;color:#bbb">|</span>{%- endif %}{%- endfor %}{%- if site.data.links.links.size > 0 %}<a href="/favourites/">{{ site.data.links.name | default: "Links" | escape }}</a><span style="margin:0 10px;color:#bbb">|</span>{%- endif %}<a href="#about">About</a>{%- if site.web3forms_key != "" %}<span style="margin:0 10px;color:#bbb">|</span><a href="/contact/">Contact</a>{%- endif %}</p>
+    <p class="links" style="margin:6px 0 0">{%- for x in site.data.sections.sections %}{%- if site[x.collection].size > 0 %}<a href="/{{ x.collection }}/">{{ x.name | escape }}</a><span style="margin:0 10px;color:#bbb">|</span>{%- endif %}{%- endfor %}{%- if site.data.links.links.size > 0 %}<a href="/favourites/">{{ site.data.links.name | default: "Links" | escape }}</a><span style="margin:0 10px;color:#bbb">|</span>{%- endif %}{%- if site.data.fixtures %}<a href="/fixtures/">Fixtures</a><span style="margin:0 10px;color:#bbb">|</span>{%- endif %}<a href="#about">About</a>{%- if site.web3forms_key != "" %}<span style="margin:0 10px;color:#bbb">|</span><a href="/contact/">Contact</a>{%- endif %}</p>
     <p style="margin:10px 0 0"><a href="https://philipsaint.com/" style="color:var(--red)">philipsaint.com</a></p>
   </div>
 </footer>
@@ -343,6 +345,7 @@
     {%- if site.data.links.links.size > 0 %}
     <a href="/favourites/" data-menu-close>{{ site.data.links.name | default: "Links" | escape }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
     {%- endif %}
+    {%- if site.data.fixtures %}<a href="/fixtures/" data-menu-close>Fixtures<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>{%- endif %}
     <a href="#about" data-menu-close>About<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
     {%- if site.web3forms_key != "" %}<a href="/contact/" data-menu-close>Contact<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>{%- endif %}
     <button type="button" data-menu-close data-search-open aria-haspopup="dialog" aria-controls="site-search">Search articles<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button>

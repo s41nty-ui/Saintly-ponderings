@@ -27,6 +27,12 @@ layout: null
     <lastmod>{{ site.time | date: "%Y-%m-%d" }}</lastmod>
   </url>
 {%- endif %}
+{%- if site.data.fixtures %}
+  <url>
+    <loc>https://philipsaint.com/fixtures/</loc>
+    <lastmod>{{ site.time | date: "%Y-%m-%d" }}</lastmod>
+  </url>
+{%- endif %}
 {%- if site.web3forms_key != "" %}
   <url>
     <loc>https://philipsaint.com/contact/</loc>
