@@ -143,6 +143,9 @@
   @media (max-width:899px){.matrix-code::after{background:radial-gradient(ellipse 90% 62% at 50% 52%,rgba(36,20,21,.86) 45%,transparent 100%)}}
   /* phones: let the red middle band show at full strength; shade only the white band, beside the white figure */
   @media (max-width:699px){.matrix-code::after{background:linear-gradient(to right,transparent 62%,rgba(36,20,21,.12) 72%)}.hero-grid h1{text-shadow:0 0 5px #241415,0 0 10px #241415,0 0 18px #241415}}
+  /* Walking saint: strolls along the bottom of the hero behind the title; see the script at the end of the page */
+  .walker{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none;overflow:visible}
+  @media (prefers-reduced-motion:reduce){.walker{display:none}}
   .hero-grid{position:relative;z-index:1;display:grid;gap:40px;padding-top:64px;align-items:center}
   @media (min-width:900px){.hero-grid{grid-template-columns:1.15fr .85fr;gap:64px;padding-top:104px}}
   .hero h1{margin:0;font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:.95;font-size:clamp(3.4rem,10vw,7.6rem);color:#fff}
@@ -253,6 +256,7 @@
 <main id="top">
   <section class="hero">
     <div class="matrix-code" aria-hidden="true"><canvas></canvas></div>
+    <svg class="walker" aria-hidden="true" focusable="false"></svg>
     <div class="wrap hero-grid">
       <div>
         <h1>Pondering <span style="white-space:nowrap">as we walk</span></h1>
@@ -468,6 +472,83 @@
     if ('ResizeObserver' in window) new ResizeObserver(function () { resize(); }).observe(root);
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = !!(es[0] && es[0].isIntersecting); if (visible) start(); else stop(); }).observe(root);
     document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
+  })();
+</script>
+<script>
+  // Walking saint: the logo figure (halo, red and white scarf) strolls along the bottom of the hero, behind the title,
+  // and comes round again from the left. Drawn as SVG lines; paused off screen; hidden for reduced motion (see .walker).
+  (function () {
+    var svg = document.querySelector('.walker');
+    if (!svg || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var NS = 'http://www.w3.org/2000/svg', RED = '#f50111', WHITE = '#f6efe9';
+    function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+    function rad(d) { return d * Math.PI / 180; }
+    var THIGH = 72, SHIN = 70, TORSO = 98, UPPER = 50, LOWER = 46, FOOT = 18, LEAN = 7;
+    var STRIDE = 4 * (THIGH + SHIN) * Math.sin(rad(26));   // ground covered in one full walk cycle
+    // the figure's own space: hips at 0,0 and the ground at y = 140
+    var fig = el('g', {}, svg);
+    var shadow = el('ellipse', { cx: 0, cy: 140, rx: 46, ry: 7, fill: '#000', opacity: .35 }, fig);
+    var body = el('g', { fill: 'none', stroke: WHITE, 'stroke-width': 9, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', style: 'filter:drop-shadow(0 0 6px rgba(246,239,233,.35))' }, fig);
+    var legBack = el('polyline', { opacity: .82 }, body), armBack = el('polyline', { opacity: .82 }, body);
+    var scarfG = el('g', { 'stroke-width': 11 }, fig);
+    var torso = el('line', {}, body), legFront = el('polyline', {}, body), armFront = el('polyline', {}, body);
+    var head = el('circle', { r: 27 }, body), halo = el('ellipse', { rx: 30, ry: 8, 'stroke-width': 6 }, body);
+    var knot = el('g', {}, fig);
+    function f1(n) { return n.toFixed(1); }
+    function leg(p) {   // the knee bends while the leg swings forward, and stays nearly straight while it carries his weight
+      var thigh = 26 * Math.sin(p), bend = 44 * Math.max(0, Math.cos(p)) + 5;
+      var kx = Math.sin(rad(thigh)) * THIGH, ky = Math.cos(rad(thigh)) * THIGH, sh = thigh - bend;
+      var ax = kx + Math.sin(rad(sh)) * SHIN, ay = ky + Math.cos(rad(sh)) * SHIN;
+      return '0,0 ' + f1(kx) + ',' + f1(ky) + ' ' + f1(ax) + ',' + f1(ay) + ' ' + f1(ax + FOOT) + ',' + f1(ay + 2);
+    }
+    function arm(p, sx, sy) {   // swings against its leg; the elbow bends more as it comes forward
+      var up = 32 * Math.sin(p), fore = up + 22 + 14 * Math.max(0, Math.sin(p));
+      var ex = sx + Math.sin(rad(up)) * UPPER, ey = sy + Math.cos(rad(up)) * UPPER;
+      return f1(sx) + ',' + f1(sy) + ' ' + f1(ex) + ',' + f1(ey) + ' ' + f1(ex + Math.sin(rad(fore)) * LOWER) + ',' + f1(ey + Math.cos(rad(fore)) * LOWER);
+    }
+    function scarf(x0, y0, t) {   // red and white bands trailing behind, rippling, with a fringe at the end
+      var N = 12, pts = [], s = '', i;
+      for (i = 0; i <= N; i++) { var k = i / N; pts.push([x0 - i * 9, y0 + i * 1.4 + Math.sin(t * 9 - i * .75) * 6 * k + 3 * k * k]); }
+      for (i = 0; i < N; i++) s += '<line x1="' + f1(pts[i][0]) + '" y1="' + f1(pts[i][1]) + '" x2="' + f1(pts[i + 1][0]) + '" y2="' + f1(pts[i + 1][1]) + '" stroke="' + (Math.floor(i / 2) % 2 ? WHITE : RED) + '"/>';
+      var ex = pts[N][0], ey = pts[N][1];
+      for (var f = -2; f <= 2; f++) s += '<line x1="' + f1(ex) + '" y1="' + f1(ey + f * 2.6) + '" x2="' + f1(ex - 13 - Math.abs(f)) + '" y2="' + f1(ey + f * 4 + Math.sin(t * 11 + f) * 2.5) + '" stroke="' + RED + '" stroke-width="2"/>';
+      scarfG.innerHTML = s;
+      knot.innerHTML = '<rect x="' + f1(x0 - 4) + '" y="' + f1(y0 - 8) + '" width="22" height="14" rx="6" fill="' + RED + '"/><rect x="' + f1(x0 + 3) + '" y="' + f1(y0 - 8) + '" width="6" height="14" fill="' + WHITE + '"/>';
+    }
+    function pose(ph, t) {
+      var bob = -4 * Math.cos(2 * ph), nx = Math.sin(rad(LEAN)) * TORSO, ny = -Math.cos(rad(LEAN)) * TORSO;
+      body.setAttribute('transform', 'translate(0 ' + f1(bob) + ')');
+      legFront.setAttribute('points', leg(ph)); legBack.setAttribute('points', leg(ph + Math.PI));
+      torso.setAttribute('x2', f1(nx)); torso.setAttribute('y2', f1(ny)); torso.setAttribute('x1', 0); torso.setAttribute('y1', 0);
+      armFront.setAttribute('points', arm(ph + Math.PI, nx * .86, ny * .86)); armBack.setAttribute('points', arm(ph, nx * .86, ny * .86));
+      var hx = nx + 8, hy = ny - 32;
+      head.setAttribute('cx', f1(hx)); head.setAttribute('cy', f1(hy));
+      halo.setAttribute('cx', f1(hx - 2)); halo.setAttribute('cy', f1(hy - 44 + Math.sin(t * 2.2) * 2.5));
+      halo.setAttribute('transform', 'rotate(-8 ' + f1(hx - 2) + ' ' + f1(hy - 44) + ')');
+      shadow.setAttribute('rx', f1(44 + 4 * Math.cos(2 * ph)));
+      scarf(nx, ny + 6 + bob, t);
+    }
+    var W = 0, H = 0, scale = 1, x = 0, ph = 0, t = 0, last = 0, raf = 0, visible = true;
+    function resize() {
+      var b = svg.getBoundingClientRect(); W = b.width; H = b.height;
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      scale = Math.max(.32, Math.min(.62, H * .26 / 330, W * .3 / 330));
+      if (!x) x = W * .08;
+    }
+    function frame(now) {
+      raf = 0;
+      var dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
+      t += dt; var cycles = dt * .75; ph += cycles * 2 * Math.PI; x += cycles * STRIDE * scale;
+      if (x > W + 130 * scale) x = -130 * scale;
+      pose(ph, t);
+      fig.setAttribute('transform', 'translate(' + f1(x) + ' ' + f1(H - 26 - 140 * scale) + ') scale(' + scale.toFixed(3) + ')');
+      if (visible && !document.hidden) raf = requestAnimationFrame(frame);
+    }
+    function start() { if (!raf && visible && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+    resize(); pose(0, 0); start();
+    if ('ResizeObserver' in window) new ResizeObserver(resize).observe(svg);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = !!(es[0] && es[0].isIntersecting); start(); }).observe(svg);
+    document.addEventListener('visibilitychange', start);
   })();
 </script>
 <script>
