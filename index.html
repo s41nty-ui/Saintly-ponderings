@@ -138,33 +138,17 @@
   /* Matrix Code: binary rain on a canvas behind the hero; see the script at the end of the page */
   .matrix-code{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:var(--dark)}
   .matrix-code canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
-  /* dim the rain behind the headline and the figure, so white on white stays readable */
-  .matrix-code::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 42% 46% at 24% 54%,rgba(36,20,21,.88) 35%,transparent 100%),radial-gradient(ellipse 24% 50% at 79% 55%,rgba(36,20,21,.88) 35%,transparent 100%)}
+  /* dim the rain behind the headline, so white on white stays readable */
+  .matrix-code::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 42% 46% at 24% 54%,rgba(36,20,21,.88) 35%,transparent 100%)}
   @media (max-width:899px){.matrix-code::after{background:radial-gradient(ellipse 90% 62% at 50% 52%,rgba(36,20,21,.86) 45%,transparent 100%)}}
   /* phones: let the red middle band show at full strength; shade only the white band, beside the white figure */
   @media (max-width:699px){.matrix-code::after{background:linear-gradient(to right,transparent 62%,rgba(36,20,21,.12) 72%)}.hero-grid h1{text-shadow:0 0 5px #241415,0 0 10px #241415,0 0 18px #241415}}
   /* Walking saint: strolls along the bottom of the hero behind the title; see the script at the end of the page */
   .walker{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none;overflow:visible}
-  @media (prefers-reduced-motion:reduce){.walker{display:none}}
   .hero-grid{position:relative;z-index:1;display:grid;gap:40px;padding-top:64px;align-items:center}
   @media (min-width:900px){.hero-grid{grid-template-columns:1.15fr .85fr;gap:64px;padding-top:104px}}
   .hero h1{margin:0;font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:.95;font-size:clamp(3.4rem,10vw,7.6rem);color:#fff}
   .hero p{margin:24px 0 0;max-width:34rem;font-size:18px;line-height:1.7;color:rgba(255,255,255,.78)}
-  .figure{position:relative;justify-self:center;width:min(78vw,400px);aspect-ratio:1199/1100}
-  .figure img{width:100%;height:100%;object-fit:cover;object-position:top;mix-blend-mode:lighten;
-    -webkit-mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,#000 70%,transparent 100%);
-            mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,#000 70%,transparent 100%)}
-  @media (min-width:900px){.figure{width:100%;max-width:440px;justify-self:end}}
-  /* Walking rhythm for the stick figure: a lift on each step and a slight sway as the weight shifts.
-     Transform only; held still for people who prefer reduced motion. */
-  .figure img{transform-origin:50% 100%;animation:figure-walk 1.1s ease-in-out infinite;will-change:transform}
-  @keyframes figure-walk{
-    0%,100%{transform:translateY(0) rotate(-1.5deg)}
-    25%{transform:translateY(-10px) rotate(0deg)}
-    50%{transform:translateY(0) rotate(1.5deg)}
-    75%{transform:translateY(-10px) rotate(0deg)}
-  }
-  @media (prefers-reduced-motion:reduce){.figure img{animation:none}}
 
   .btn{display:inline-grid;place-items:center;height:44px;padding:0 22px;border:0;cursor:pointer;background:var(--dark);color:#fff;font:600 14px "Barlow",Arial,sans-serif;border-radius:6px;box-shadow:0 1px 2px rgba(36,20,21,.25),0 6px 16px -4px rgba(36,20,21,.4);transition:transform .35s var(--spring),opacity .15s}
   .btn:hover{background:#3a2526;transform:translateY(-1px)}
@@ -260,9 +244,6 @@
     <div class="wrap hero-grid">
       <div>
         <h1>Pondering <span style="white-space:nowrap">as we walk</span></h1>
-      </div>
-      <div class="figure">
-        <img src="brand_assets/psaint_logo.png" alt="Saintly Ponderings logo: a stick figure with a halo, walking, wearing a red and white striped scarf">
       </div>
     </div>
   </section>
@@ -476,10 +457,11 @@
 </script>
 <script>
   // Walking saint: the logo figure (halo, red and white scarf) strolls along the bottom of the hero, behind the title,
-  // and comes round again from the left. Drawn as SVG lines; paused off screen; hidden for reduced motion (see .walker).
+  // and comes round again from the left. Drawn as SVG lines; paused off screen; stands still for reduced motion.
   (function () {
     var svg = document.querySelector('.walker');
-    if (!svg || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!svg) return;
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     var NS = 'http://www.w3.org/2000/svg', RED = '#f50111', WHITE = '#f6efe9';
     function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
     function rad(d) { return d * Math.PI / 180; }
@@ -532,20 +514,21 @@
     function resize() {
       var b = svg.getBoundingClientRect(); W = b.width; H = b.height;
       svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-      scale = Math.max(.32, Math.min(.62, H * .26 / 330, W * .3 / 330));
-      if (!x) x = W * .08;
+      scale = Math.max(.4, Math.min(1, H * .42 / 330, W * .42 / 330));
+      if (!x || still) x = still ? W * .72 : W * .08;
+      if (still) place();
     }
     function frame(now) {
       raf = 0;
       var dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
       t += dt; var cycles = dt * .75; ph += cycles * 2 * Math.PI; x += cycles * STRIDE * scale;
       if (x > W + 130 * scale) x = -130 * scale;
-      pose(ph, t);
-      fig.setAttribute('transform', 'translate(' + f1(x) + ' ' + f1(H - 26 - 140 * scale) + ') scale(' + scale.toFixed(3) + ')');
+      pose(ph, t); place();
       if (visible && !document.hidden) raf = requestAnimationFrame(frame);
     }
-    function start() { if (!raf && visible && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } }
-    resize(); pose(0, 0); start();
+    function place() { fig.setAttribute('transform', 'translate(' + f1(x) + ' ' + f1(H * .86 - 140 * scale) + ') scale(' + scale.toFixed(3) + ')'); }   // feet 14% up from the bottom
+    function start() { if (still) return; if (!raf && visible && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+    pose(0, 0); resize(); start();
     if ('ResizeObserver' in window) new ResizeObserver(resize).observe(svg);
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = !!(es[0] && es[0].isIntersecting); start(); }).observe(svg);
     document.addEventListener('visibilitychange', start);
