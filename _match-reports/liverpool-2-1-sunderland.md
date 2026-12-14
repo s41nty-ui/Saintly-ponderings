@@ -7,7 +7,7 @@ badge: /brand_assets/liverpool-badge.png
 image_fit: Fill the frame
 heading: We was robbed
 text_image_size: Full width
-image_position: 50% 85%
+image_position: 50% 95%
 image_background: "#181818"
 ---
 I wasn't there but we played very well on the telly. 
