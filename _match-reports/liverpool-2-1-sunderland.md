@@ -4,7 +4,7 @@ date: 2026-12-02
 image: /brand_assets/liverpool-var-penalty.jpg
 image_alt: VAR lineman robbed Sunderland
 badge: /brand_assets/liverpool-badge.png
-image_fit: Show the whole picture
+image_fit: Fill the frame
 heading: We was robbed
 text_image_size: Full width
 image_position: 50% 50%
