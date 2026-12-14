@@ -1,10 +1,8 @@
 ---
 title: Dirty Mags 0 - 1 Sunderland
 date: 2026-12-06
-image: /brand_assets/IMG-20261209-WA0005.jpg
-image_alt: >-
-  Driving Hume for Christmas: a Sunderland player in a Santa hat riding a sleigh
-  pulled by reindeer past the Stadium of Light
+image: /brand_assets/download.jpeg
+image_alt: Hume penalty
 badge: /brand_assets/ftm-badge.png
 image_fit: Show the whole picture
 heading: Lock up yer horses...
