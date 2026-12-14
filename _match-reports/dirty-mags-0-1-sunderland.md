@@ -4,10 +4,10 @@ date: 2026-12-06
 image: /brand_assets/download.jpeg
 image_alt: Hume penalty
 badge: /brand_assets/ftm-badge.png
-image_fit: Show the whole picture
+image_fit: Fill the frame
 heading: Lock up yer horses...
 text_image_size: Full width
-image_position: 50% 50%
+image_position: 50% 15%
 image_background: "#05070c"
 ---
 Proper derby, intense.
