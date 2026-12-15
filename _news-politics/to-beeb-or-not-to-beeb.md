@@ -1,5 +1,5 @@
 ---
-title: To Beeb or not to Beeb
+title: To Beeb or not to Beeb?
 date: 2026-12-15
 image: /brand_assets/Screenshot_20261215_165708_Chrome (1).jpg
 image_fit: Fill the frame
