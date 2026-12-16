@@ -22,7 +22,7 @@ Well she wasn't an Engineer in the traditional sense. Kemi was in fact a Softwar
 
 She did that for a couple of years and abandoned that prestigious profession to become a Systems Analyst. I was one of them as well! Programming is much cooler.
 
-You has to admire her chutzpah, but I would be met with considerable ridicule if I announced to my Engineer friends (or indeed my IT friends) that I used to be an Engineer.
+You have to admire her chutzpah, but I would be met with considerable ridicule if I announced to my Engineer friends (or indeed my IT friends) that I used to be an Engineer.
 
 Political oponnents are missing a trick here. They could have good fun teasing each time she declares, "I am an Engineer, I know how things work." Absolute tosh!
 
