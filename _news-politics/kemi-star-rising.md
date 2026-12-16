@@ -12,7 +12,7 @@ Kemi Badenoch's popularity is growing, if the polls are to be believed, certainl
 
 The flirting with Andy seems to have run it's course (was I the only one to notice that?) and she now seems more sure-footed and comfortable with the mantle of leadership.
 
-Her takedown of Reform at the Tory party conference was impressive; **They are not like us, we are not like them**. It was surpisingly powerful.
+Her dismissal of Reform at the Tory party conference was impressive; **They are not like us, we are not like them**. It was surpisingly powerful.
 
 Less persuasive was her later contention that when John Barnes and Ian Wright played for England, their Englishness went unquestioned.  
 The savage racism that rained down from the terraces and bananas thrown at John Barnes was not questioning his Englishness, but whether or not he was indeed human (After his famous goal against Brazil in 1984, National Front supporters travelling with the team reportedly claimed it didn't count because he was Black).  Bleak moments.
