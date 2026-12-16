@@ -1,7 +1,7 @@
 ---
 title: Education Education Education
 date: 2026-12-04
-image: /brand_assets/punch-and-judy.jpg
+image: /brand_assets/file_0000000074e881f497ec8edbc3d52648.png
 image_alt: >-
   Punch and Judy puppets in a red, yellow and white striped puppet booth by the
   sea
