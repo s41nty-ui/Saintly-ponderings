@@ -1,6 +1,6 @@
 ---
 title: Trying to Unravel the Israeli Election
-date: 2026-10-20
+date: 2026-12-11
 image: /brand_assets/israeli-election.jpg
 image_alt: Side-by-side portraits of two Israeli political leaders
 image_fit: Fill the frame
@@ -8,19 +8,26 @@ heading: And we thought we had problems!
 text_image_size: Full width
 image_position: 50% 30%
 ---
-In summary:
+UPDATE:
 
-Prime Minister Benjamin Netanyahu’s bloc finished with 53 seats.
+Netanyahu is no longer Prime Minister. That has to be a good thing. 
 
-The opposition bloc led by Gadi Eisenkot, Israel's former military chief, finished with 48. 
+Eisenkot took office on Thursday, 10 December 2026, after winning a Knesset vote 58-50. 
 
-The Arab-led parties took a record 19 seats between them. They sit outside both blocs.  Arabs make up over 20% of the Israel population, but it isn't controversial to state they are not regarded as equal.
+In the end he needed deals with an ultra-Orthodox party inside the coalition, and an Arab-led one propping it up from outside.
 
-A majority requires 61 of the Knesset’s 120 seats, so we have an impasse.
+**A summary of Israel's election: the arithmetic of impasse**
+
+| Bloc | Seats |
+| ----------------------------------------------------------- | ------------- |
+| Benjamin Netanyahu's bloc | 53 |
+| Opposition bloc, led by former military chief Gadi Eisenkot | 48 |
+| Arab-led parties (a record, and outside both blocs) | 19 |
+| **Needed for a majority** | **61 of 120** |
 
 Eisenkot refuses to work under Netanyahu so a coalition between them that would take control is out of the question. At this point both refuse to make a deal with Arabs, perish the thought! 
 
-According to [**BBC News,**](https://www.bbc.co.uk/news/articles/c862pnqlx73wo) to form a government Eisenkot needs a deal with with Arab parties, or the ultra-Orthodox parties. That is not without challenges.  
+To form a governmentt Eisenkot needs a deal with with Arab parties, or the ultra-Orthodox parties. That is not without challenges.  
 
 Eisenkot might have to make a choice between the devil and, er, Arabs.
 
