@@ -14,7 +14,7 @@ PMQs proved rather entertaining as Andy defended the curriculum changes and his 
 
 Kemi Badenoch, who is becoming a little more idiotic with every day Andy Burnham is in office, consider it's evil. Yes, evil.
 
-It will hold people back, she laments, so they'll only be fit to become Labour MPs! The NEETs, she insists, are a Labour problem rather than a failing of the education system (conjuring up a million NEETs after barely two years in office would be quite the accomplishment.)
+It will hold people back, she laments, so they'll only be fit to become Labour MPs! The NEETs, she insists, are a Labour problem rather than a failing of the education system (conjuring up a million NEETs after barely two years in office would be quite the accomplishment).
 
 Engineering, she scoffs, is hardly something one needs to learn at school. She proudly proclaims that she was an Engineer, and that she learned her trade after leaving school.
 
