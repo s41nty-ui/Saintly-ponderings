@@ -11,7 +11,9 @@ image_position: 62% 30%
 ---
 The partying, the crack with the Milanese, the sightseeing, the food, the ground, the whole thing was just marvellous.
 
-I could write a book about  it 
+You could write a book about  it.
+
+![](/brand_assets/Screenshot_20261216_163114_Facebook.jpg)
 
 Walking from the Metro and seeing the ground was spine tingling, and getting into the ground (Milan home end) had us jumping up and down with excitement. It was emotional.
 
