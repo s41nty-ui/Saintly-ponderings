@@ -18,3 +18,5 @@ Walking from the Metro and seeing the ground was spine tingling, and getting int
 All attempts by us (Me, Son, Brother) to pretend to be Milanese went out the window when we went to the bar, but we were warmly accepted by everyone we met.
 
 The match wasn't so great, but did anyone care?
+
+![](/brand_assets/IMG-20261210-WA0026.jpg)
