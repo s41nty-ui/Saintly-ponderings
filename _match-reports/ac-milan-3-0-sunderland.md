@@ -13,7 +13,7 @@ The partying, the crack with the Milanese, the sightseeing, the food, the ground
 
 I could write a book about  it 
 
-Walking from the Metro and seeing the ground was spine tingling, and getting into the ground (Milan home end) caused us to jump up and down with excitement. It was emotional.
+Walking from the Metro and seeing the ground was spine tingling, and getting into the ground (Milan home end) had us jumping up and down with excitement. It was emotional.
 
 All attempts by us (Me, Son, Brother) to pretend to be Milanese went out the window when we went to the bar, but we were warmly accepted by everyone we met.
 
