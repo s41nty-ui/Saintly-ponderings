@@ -10,7 +10,7 @@ image_position: 50% 30%
 ---
 UPDATE:
 
-*Netanyahu is no longer Prime Minister. That has to be a good thing.* 
+*Netanyahu is no longer Prime Minister. Surely that is a good thing.* 
 
 *Eisenkot took office on Thursday, 10 December 2026, after winning a Knesset vote 58-50.* 
 
