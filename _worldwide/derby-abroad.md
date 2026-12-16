@@ -16,7 +16,7 @@ image_position: 50% 30%
 
 *In the end he needed deals with an ultra-Orthodox party inside the coalition, and an Arab-led one propping it up from outside.*
 
-**12/10/26 - A summary of Israel's election: the arithmetic of impasse** 
+**26/10/26 - A summary of Israel's electorial impasse** 
 
 | Bloc | Seats |
 | ----------------------------------------------------------- | ------------- |
