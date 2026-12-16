@@ -8,7 +8,7 @@ heading: And we thought we had problems!
 text_image_size: Full width
 image_position: 50% 30%
 ---
-UPDATE:
+UPDATE 11/12/26:
 
 *Netanyahu is no longer Prime Minister. Surely that is a good thing.* 
 
@@ -16,7 +16,7 @@ UPDATE:
 
 *In the end he needed deals with an ultra-Orthodox party inside the coalition, and an Arab-led one propping it up from outside.*
 
-**A summary of Israel's election: the arithmetic of impasse**
+**A summary of Israel's election: the arithmetic of impasse 12/10/26**
 
 | Bloc | Seats |
 | ----------------------------------------------------------- | ------------- |
