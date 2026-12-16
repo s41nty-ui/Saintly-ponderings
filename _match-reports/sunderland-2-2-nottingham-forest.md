@@ -10,10 +10,12 @@ image_position: 62% 30%
 ---
 We limp on.
 
-Good old fashioned battle, and a draw probably fair, although their second was offside. Who are these VAR officials?
+Good old fashioned battle, and a draw probably fair, although after watching MOTD it was clear their second was offside. Who are these VAR officials?
 
 Our first goal was joyous, from Rigg's smart pass across the pitch, Hume's run and cross and Isidor's emphatic finish. Their defence was left at sea.
 
-Luke got his goal to top a MOTM performance. 
+Their equaliser was obviously lucky as the ball seemed to deflect from Mukiele's knee to Ndoye's knee.
+
+Still, Luke got his goal to top a MOTM performance. 
 
 ![](/brand_assets/Forest.png)
