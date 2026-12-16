@@ -18,7 +18,7 @@ It will hold people back, she laments, so they'll only be fit to become Labour M
 
 Engineering, she scoffs, is hardly something one needs to learn at school. She proudly proclaims that she was an Engineer, and that she learned her trade after leaving school.
 
-Well she wasn't an Engineer in the traditional sense. Kemi was in fact a Software Engineer, and writing software is not quite building bridges. I became one of them after a 2-day COBOL course.
+Well she wasn't an Engineer in the traditional sense. Kemi was in fact a Software Engineer, and writing software is not quite building bridges. I should know, I was one as well.
 
 She did that for a couple of years and abandoned that prestigious profession to become a Systems Analyst. I was one of them as well! Programming is much cooler.
 
