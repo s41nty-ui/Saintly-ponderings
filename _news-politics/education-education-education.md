@@ -28,4 +28,4 @@ Political oponnents are missing a trick here. They could have good fun teasing e
 
 I'd love to see her CV. No doubt she's a world leader and one of the most influential figures of the 21st century. 
 
-Bet her A level results aren't on there.
+I'd wager her A level results aren't on there.
