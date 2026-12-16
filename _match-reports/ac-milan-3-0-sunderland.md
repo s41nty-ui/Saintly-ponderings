@@ -5,6 +5,16 @@ image: /brand_assets/IMG-20261211-WA0017.jpg
 image_alt: San Siro
 badge: /brand_assets/ac-milan-badge.png
 image_fit: Fill the frame
+heading: Very, very special time
 text_image_size: Full width
 image_position: 62% 30%
 ---
+The partying, the crack with the Milanese, the sightseeing, the food, the ground, the whole thing was just marvellous.
+
+I could write a book about  it 
+
+Walking from the Metro and seeing the ground was spine tingling, and getting into the ground ( Milan home end) caused us to jump up and down with excitement. It was emotional.
+
+All attempts by us (Me, Son, Brother) to pretend to be Milanese went out the window when we went to the bar, but we were warmly accepted by everyone we met.
+
+The match wasn't so great, but did anyone care?
