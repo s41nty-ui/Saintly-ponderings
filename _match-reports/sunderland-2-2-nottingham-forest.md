@@ -14,6 +14,8 @@ Good old fashioned battle, and a draw probably fair, although after watching MOT
 
 Our first goal was joyous, from Rigg's smart pass across the pitch, Hume's run and cross and Isidor's emphatic finish. Their defence was left at sea.
 
+Forest's no 21, Schlager, looked very good, He was very irritating, always involved, tough, a bit dirty and a very good player. Get him signed!
+
 Their equaliser was obviously lucky as the ball seemed to deflect from Mukiele's knee to Ndoye's knee.
 
 Still, Luke got his goal to top a MOTM performance. 
