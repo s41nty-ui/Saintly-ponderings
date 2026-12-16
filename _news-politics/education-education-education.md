@@ -20,7 +20,7 @@ Engineering, she scoffs, is hardly something one needs to learn at school. She p
 
 Well she wasn't an Engineer in the traditional sense. Kemi was in fact a Software Engineer, and writing software is not quite building bridges. I became one of them after a 2-day COBOL course.
 
-She was  writing software is not quite building bridgesThey used to call it being a Computer Programmer. She did that for a couple of years and abandoned that prestigious profession to become a Systems Analyst. I was one of them as well! Programming is much cooler.
+She did that for a couple of years and abandoned that prestigious profession to become a Systems Analyst. I was one of them as well! Programming is much cooler.
 
 You has to admire her chutzpah, but I would be met with considerable ridicule if I announced to my Engineer friends (or indeed my IT friends) that I used to be an Engineer.
 
