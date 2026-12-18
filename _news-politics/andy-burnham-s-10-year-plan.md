@@ -13,6 +13,4 @@ The critics would rather keep the status quo. As far as they're concerned, the s
 
 Yet swathes of the population have been left behind. We are the sixth-wealthiest nation in the world, but our infrastructure is crumbling and our public services are stretched to breaking point. Many people (not just the young) can't afford to rent a home, let alone buy one. Thousands are homeless, or very close to it, with all the risks to mental health and risk of abuse that brings.
 
-It is not all roses in England's garden, or anywhere else in the UK. 
-
-It's no surprise Andy Burnham is pushing for brave and radical change.
+It is not all roses in England's garden, or anywhere else in the UK.
