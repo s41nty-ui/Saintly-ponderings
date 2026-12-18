@@ -12,9 +12,11 @@ image_position: 50% 8%
 ---
 In private, among those she loves, Suella Braverman is probably attractive, vivacious, even charming. In public, however, her politics are unpleasant, and they have a way of making her look unpleasant too. 
 
-She is very ambitious ,but it wasn’t working for her with the Tories, so she switched to Reform.
+She is very ambitious, but it wasn’t working for her with the Tories, so she switched to Reform.
 
-Did she expert to be wheeled out as the acceptable face of Reform racism, along with Zia Yusuf? After all, Nigel Farage and Robert Jenrick both implied you can’t be racist if you are Brown. Oh dear!
+Did she expert to be wheeled out as the acceptable face of Reform racism, along with Zia Yusuf? 
+
+Probably not but Nigel Farage and Robert Jenrick have both implied you can’t be racist if you are Brown. Oh dear!
 
 Her disastrous appearance on Question Time may well have ended any chance of her holding high office again. It was excruciating to watch, like a slow-motion car crash, as she appeared to suggest that she could not be English because she was not white. 
 
