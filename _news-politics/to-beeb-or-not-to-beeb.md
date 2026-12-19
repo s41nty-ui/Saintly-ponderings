@@ -25,6 +25,6 @@ In 2022, Nadine Dorries, then Culture Secretary, froze the licence fee for two y
 
 These efforts to constrain journalistic independence have contributed to the departure of distinguished journalists such as Emily Maitlis and Andrew Marr. That is a genuine loss.
 
-That said, Nadine Dorries is difficult to take seriously. During her time as Culture Secretary, she appeared to believe that Channel 4 was publicly funded. It is publicly owned, but funded through advertising. She should have known this. It is a telling illustration of the remarkable decline of our political class. 
+That said, Nadine Dorries is difficult to take seriously. During her time as Culture Secretary, she appeared to believe that Channel 4 was publicly funded. It is publicly owned, but funded through advertising. She should have known this. It is a telling indication of the remarkable decline of our political class. 
 
 Lee Anderson of Reform proudly declares that he refuses to pay the licence fee and never watches the BBC. He also embodies that decline. At least he will be spared the sight of smug, self-serving, dog-whistling, ill-informed, unpleasant bullies on Question Time, such as, well, himself.
