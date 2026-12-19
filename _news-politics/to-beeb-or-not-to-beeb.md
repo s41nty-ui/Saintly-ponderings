@@ -27,4 +27,4 @@ These efforts to constrain journalistic independence have contributed to the dep
 
 That said, Nadine Dorries is difficult to take seriously. During her time as Culture Secretary, she appeared to believe that Channel 4 was publicly funded. It is publicly owned, but funded through advertising. She should have known this. It is a telling illustration of the remarkable decline of our political class. 
 
-Lee Anderson of Reform proudly declares that he refuses to pay the licence fee and never watches the BBC. He, too, embodies that decline. At least he will be spared the sight of smug, self-serving, dog-whistling, ill-informed, unpleasant bullies on Question Time, such as, well, himself.
+Lee Anderson of Reform proudly declares that he refuses to pay the licence fee and never watches the BBC. He also embodies that decline. At least he will be spared the sight of smug, self-serving, dog-whistling, ill-informed, unpleasant bullies on Question Time, such as, well, himself.
