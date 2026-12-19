@@ -36,6 +36,13 @@ content:
         label: Badge in the corner (optional)
         description: "For example the opponent's badge. A PNG with a transparent background looks best. Leave empty for no badge."
         type: image
+      - name: video
+        label: "Video instead of the picture (optional)"
+        description: "For example /brand_assets/derby-goal.mp4. Clear this box to show the picture again."
+        type: string
+      - name: video_alt
+        label: "Video description (for screen readers)"
+        type: string
       - name: image_fit
         label: Picture fit
         type: select
@@ -91,6 +98,13 @@ content:
         type: image
       - name: image_alt
         label: Picture description (for screen readers and Google)
+        type: string
+      - name: video
+        label: "Video instead of the picture (optional)"
+        description: "For example /brand_assets/derby-goal.mp4. Clear this box to show the picture again."
+        type: string
+      - name: video_alt
+        label: "Video description (for screen readers)"
         type: string
       - name: image_fit
         label: Picture fit
@@ -148,6 +162,13 @@ content:
       - name: image_alt
         label: Picture description (for screen readers and Google)
         type: string
+      - name: video
+        label: "Video instead of the picture (optional)"
+        description: "For example /brand_assets/derby-goal.mp4. Clear this box to show the picture again."
+        type: string
+      - name: video_alt
+        label: "Video description (for screen readers)"
+        type: string
       - name: image_fit
         label: Picture fit
         type: select
@@ -203,6 +224,13 @@ content:
         type: image
       - name: image_alt
         label: Picture description (for screen readers and Google)
+        type: string
+      - name: video
+        label: "Video instead of the picture (optional)"
+        description: "For example /brand_assets/derby-goal.mp4. Clear this box to show the picture again."
+        type: string
+      - name: video_alt
+        label: "Video description (for screen readers)"
         type: string
       - name: image_fit
         label: Picture fit

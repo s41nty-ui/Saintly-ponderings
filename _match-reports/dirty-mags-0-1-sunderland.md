@@ -4,6 +4,8 @@ date: 2026-12-06
 image: /brand_assets/download.jpeg
 image_alt: Hume penalty
 badge: /brand_assets/ftm-badge.png
+video: /brand_assets/derby-goal.mp4
+video_alt: "Cartoon: a stick figure in a red and white scarf scores past the goalkeeper, and the crowd in black and white scarves cries"
 image_fit: Fill the frame
 heading: Lock up yer horses...
 text_image_size: Full width
