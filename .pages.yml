@@ -377,6 +377,18 @@ content:
           - name: venue
             label: Ground
             type: string
+          - name: badge
+            label: Opponent's badge (optional)
+            description: "Leave empty to use brand_assets/<club-name>-badge.png, for example crystal-palace-badge.png. With no badge at all, their three letters show in a ring."
+            type: image
+          - name: short
+            label: Opponent's short name (optional)
+            description: "Three letters under their badge, for example CRY. Leave empty for the usual one."
+            type: string
+          - name: ground
+            label: Background photo (optional)
+            description: "The ground shown behind the countdown. Leave empty for the Stadium of Light."
+            type: image
 
   - name: about
     label: "About"
