@@ -1,6 +1,6 @@
 ---
 title: To Beeb or not to Beeb?
-date: 2026-12-15
+date: 2026-12-19
 image: /brand_assets/Screenshot_20261215_165708_Chrome (1).jpg
 image_fit: Show the whole picture
 heading: That is the question
