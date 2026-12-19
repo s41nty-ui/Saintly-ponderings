@@ -5,7 +5,7 @@
 {% endcomment %}
 <style>
   /* The next game: the ground behind a dark veil, the two badges either side of the clock (home team on the left). */
-  .fx-next{position:relative;overflow:hidden;isolation:isolate;border-radius:12px;color:#fff;background:#151a12 var(--ground,none) center 100%/cover no-repeat;box-shadow:0 1px 2px rgba(36,20,21,.2),0 18px 40px -12px rgba(36,20,21,.45);
+  .fx-next{position:relative;overflow:hidden;isolation:isolate;border-radius:12px;color:#fff;background:#151a12 var(--ground,none) center 35%/cover no-repeat;box-shadow:0 1px 2px rgba(36,20,21,.2),0 18px 40px -12px rgba(36,20,21,.45);
     display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr) minmax(0,1fr);grid-template-areas:"date date date" "home clock away" "hc venue ac";align-items:center;row-gap:clamp(6px,1.6vw,22px);padding:clamp(10px,1.8vw,22px) clamp(8px,2vw,28px) clamp(18px,3.6vw,48px);font-family:Barlow,system-ui,sans-serif}
   .fx-next::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,6,6,.5) 0%,rgba(10,6,6,.42) 55%,rgba(6,10,6,.72) 100%)}
   .fx-next.empty{display:block;padding:clamp(22px,4vw,44px)}
@@ -45,7 +45,7 @@
   <div class="fx-next empty" id="fx-next"><p class="fx-comp">Next game</p><p class="fx-title">Loading fixtures…</p></div>
   <h2 class="fx-after" id="fx-after-h">After that</h2>
   <ol class="fx-list" id="fx-list"></ol>
-  <p class="fx-note">Kick-off times are UK time. Dates and times can still move for TV, so check <a href="https://www.safc.com/" style="color:var(--red);text-decoration:underline;text-underline-offset:3px">safc.com</a> nearer the day.<br><small>Stadium photo: <a href="https://commons.wikimedia.org/wiki/File:Awaiting_the_big_day_-_panoramio.jpg" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Tim Tregenza</a>, CC BY-SA 3.0</small></p>
+  <p class="fx-note">Kick-off times are UK time. Dates and times can still move for TV, so check <a href="https://www.safc.com/" style="color:var(--red);text-decoration:underline;text-underline-offset:3px">safc.com</a> nearer the day.</p>
 </div>
 <script>
   (function () {
@@ -74,7 +74,7 @@
     // Three-letter names and badges. A badge or short name set in Pages CMS wins; otherwise /brand_assets/<club-name>-badge.png.
     var CODES = { 'ac milan': 'MIL', 'afc bournemouth': 'BOU', 'anderlecht': 'AND', 'arsenal': 'ARS', 'aston villa': 'AVL', 'brentford': 'BRE', 'brighton & hove albion': 'BHA', 'burnley': 'BUR', 'chelsea': 'CHE', 'coventry city': 'COV', 'crystal palace': 'CRY', 'everton': 'EVE', 'fulham': 'FUL', 'hull city': 'HUL', 'ipswich town': 'IPS', 'leeds united': 'LEE', 'levski sofia': 'LEV', 'liverpool': 'LIV', 'manchester city': 'MCI', 'manchester united': 'MUN', 'newcastle united': 'NEW', 'nottingham forest': 'NFO', 'tottenham hotspur': 'TOT', 'west ham united': 'WHU', 'wolverhampton wanderers': 'WOL' };
     var BADGE_FILE = { 'tottenham-hotspur': 'spurs', 'dinamo-zagreb': 'zagreb' };
-    var GROUND = '/brand_assets/sol-ground.jpg', SAFC = { name: 'Sunderland', code: 'SUN', badge: '/brand_assets/safc-badge.png' };
+    var GROUND = '/brand_assets/solpic-sharp.jpg', SAFC = { name: 'Sunderland', code: 'SUN', badge: '/brand_assets/safc-badge.png' };
     function slug(n) { return String(n).toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
     function club(f) {
       var k = String(f.opp).toLowerCase().trim(), sl = slug(f.opp);
