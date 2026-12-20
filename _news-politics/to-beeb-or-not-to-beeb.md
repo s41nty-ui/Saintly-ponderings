@@ -11,7 +11,7 @@ One question, at least, has been settled. Aunty is to be funded by a household l
 
 The more pressing question is how to ensure full and adequate funding can be guaranteed in future, whatever the government of the day.
 
-It’s easy to eulogise about  the BBC. It’s a national institution, a  jewel in our crown etc., even if bashing it has become something of a national pastime.
+It’s easy to eulogise about  the BBC. It’s a national institution, a  jewel in our crown etc., but its integrity is in question. 
 
 The Right regards it as too left-wing, the Left as too right-wing. Many are critical of what appears to be a cautious, Israeli biased reporting on the mass killing of innocent families, and this raises another question of real importance.
 
