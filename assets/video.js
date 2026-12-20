@@ -1,8 +1,7 @@
 // Saintly Ponderings: an article can have a short silent video in place of its photo ("video:" in the article).
-// It plays once each time it comes into view. On phones and tablets, tapping it opens it full screen (photo.js);
-// on desktop it is part of the link to the article, like a photo.
+// It plays once each time it comes into view. Clicking or tapping it opens it full screen (photo.js).
 (function () {
-  var vids = document.querySelectorAll('.row-pic video');
+  var vids = document.querySelectorAll('.row-pic video, .art-pic video');
   if (!vids.length) return;
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function play(v) { var p = v.play(); if (p) p.catch(function () {}); }

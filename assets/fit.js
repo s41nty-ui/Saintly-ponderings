@@ -62,5 +62,41 @@
     if (panel) panel.classList.toggle('all-on-home', n >= shown.length);
   };
 
+  // Getting to an article and back.
+  // Going: remember the row that was clicked, so the article can skip what the row already showed. Any other way in
+  // (a shared link, search) gets the whole article: see the script at the top of _layouts/article.html.
+  // Coming back, by the article's own links or the browser's Back button: return to that article's row.
+  var store = { get: function (k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { if (v) sessionStorage.setItem(k, v); else sessionStorage.removeItem(k); } catch (e) {} } };
+  if (document.querySelector('a.row')) {
+    window.addEventListener('pageshow', function (e) {
+      var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      var asked = store.get('sp-return'), path = asked || (nav && nav.type === 'back_forward' ? store.get('sp-row') : null);
+      store.set('sp-return'); store.set('sp-row');
+      if (e.persisted || !path) return;          // page kept as it was: the browser is already in the right place
+      var row = [].filter.call(document.querySelectorAll('a.row'), function (r) { return r.pathname === path; })[0];
+      if (!row) return;
+      var moved = false, stop = function () { moved = true; };
+      ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (n) { window.addEventListener(n, stop, { once: true, passive: true }); });
+      var go = function () {
+        if (moved) return;
+        window.SPLayoutRows();
+        var b = row.getBoundingClientRect();
+        if (!asked && b.top >= 52 && b.top < innerHeight * .6) return;
+        window.scrollTo({ top: b.top + scrollY - 72, behavior: 'instant' });
+      };
+      go(); setTimeout(go, 250); setTimeout(go, 800);      // again once fonts and the browser's own scrolling have settled
+    });
+    document.addEventListener('click', function (e) {
+      var row = e.target.closest && e.target.closest('a.row');
+      if (row && !e.target.closest('.row-pic')) { store.set('sp-row', row.pathname); store.set('sp-from', location.pathname); }
+    });
+  }
+  document.querySelectorAll('[data-back]').forEach(function (a) {
+    // the small link at the top goes back to the page the reader came from; the button goes to the full list
+    if (a.dataset.back === 'from' && document.documentElement.classList.contains('from-row') && store.get('sp-from')) a.href = store.get('sp-from');
+    a.addEventListener('click', function () { store.set('sp-return', location.pathname); });
+  });
+
   window.SPWhenReady = whenReady;
 })();

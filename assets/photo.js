@@ -1,6 +1,5 @@
-// Saintly Ponderings: on phones and tablets, tapping an article's photo on the homepage or a section
-// page shows the whole picture full screen (a video opens the same way, so the phone doesn't turn it sideways). The title and arrow still open the article.
-// Desktop (900px and up) is unchanged: the photo is part of the link to the article.
+// Saintly Ponderings: clicking or tapping an article's photo, on the homepage, a section page or the article
+// itself, shows the whole picture full screen (a video opens the same way, so the phone doesn't turn it sideways). The title and arrow still open the article.
 (function () {
   if (!window.HTMLDialogElement) return;   // very old browser: the photo keeps opening the article
   var box, pic, film;
@@ -39,8 +38,8 @@
   }
 
   document.addEventListener('click', function (e) {
-    var hit = e.target.closest && e.target.closest('a.row .row-pic');
-    if (!hit || e.ctrlKey || e.metaKey || e.shiftKey || matchMedia('(min-width: 900px)').matches) return;
+    var hit = e.target.closest && e.target.closest('a.row .row-pic, .art-pic');
+    if (!hit || e.ctrlKey || e.metaKey || e.shiftKey) return;
     var img = hit.querySelector('img'), vid = hit.querySelector('video');
     if (!img && !vid) return;
     e.preventDefault();
