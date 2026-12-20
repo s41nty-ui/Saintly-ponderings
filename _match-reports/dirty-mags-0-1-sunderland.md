@@ -4,8 +4,8 @@ date: 2026-12-06
 image: /brand_assets/download.jpeg
 image_alt: Hume penalty
 badge: /brand_assets/ftm-badge.png
-video: /brand_assets/derby-goal-post.mp4
-video_alt: "Cartoon: a goalkeeper tips a stick figure's shot onto the post but it goes in, and the crowd in black and white scarves floods the stand with tears"
+video: /brand_assets/derby-goal-closeup.mp4
+video_alt: "Cartoon: a goalkeeper tips a stick figure's shot onto the post but it goes in, the scoreboard changes to Dirty Mags 0 - 1 Sunderland, and the crowd in black and white scarves sobs"
 image_fit: Fill the frame
 heading: Lock up yer horses...
 text_image_size: Full width
