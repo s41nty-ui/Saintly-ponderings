@@ -15,11 +15,9 @@ text_image_size: Full width
 image_position: 50% 15%
 image_background: "#05070c"
 ---
-Didn't go because ...
+Didn't go because the no trouble bubble.
 
-Bubble, bubble, toil no trouble.
-
-Apart from that nonsense, proper derby, intense.
+Apart from that it was a proper derby, intense.
 
 However, the richest club in the world failed to beat a very depleted Sunderland team.
 
