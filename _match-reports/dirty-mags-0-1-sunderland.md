@@ -18,4 +18,4 @@ However, the richest club in the world failed to beat a very depleted Sunderland
 
 You can hear them crying on on the Tyne...
 
-![](/brand_assets/dirttymags.png)
+![](/brand_assets/dirty-mags-scoreline.png)
