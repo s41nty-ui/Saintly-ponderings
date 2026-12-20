@@ -7,13 +7,13 @@ heading: That is the question
 text_image_size: Full width
 image_position: 62% 30%
 ---
-One question, at least, has been settled. Aunty is to be funded by a household levy. This seems a broadly sensible arrangement, though expect a predictable chorus of outrage from the usual quarters.
+One question, at least, has been settled. Aunty is to be funded by a household levy. This seems a sensible arrangement, though expect a wailing and gnashing of teeth from the usual suspects. 
 
-The more pressing question is how to ensure full and adequate funding can be guaranteed in future, whatever the government of the day.
+The more pressing question is how to ensure full and adequate funding can be guaranteed in future, whatever the flavour of government.
 
 It’s easy to eulogise about  the BBC. It’s a national institution, a  jewel in our crown etc., but its integrity is in question. 
 
-The Right regards it as too left-wing, the Left as too right-wing. Many are critical of what appears to be a cautious, Israeli biased reporting on the mass killing of innocent families, and this raises another question of real importance.
+The Right regards it as too left-wing, the Left as too right-wing. Many are critical of what appears to be a cautious, Israeli-biased reporting on the mass killing of innocent families, and this raises another question of real importance.
 
 How do we ensure the BBC remains impartial? 
 
