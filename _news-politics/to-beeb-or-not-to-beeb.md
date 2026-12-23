@@ -15,7 +15,9 @@ It’s easy to eulogise about  the BBC. It’s a national institution, a  jew
 
 The Right regards it as too left-wing, the Left as too right-wing. Many are critical of what appears to be a cautious, Israeli-biased reporting on the mass killing of innocent families, and this raises another question of real importance.
 
-How do we ensure the BBC remains impartial? 
+How do we ensure the BBC remains impartial?, if indeed it is?
+
+[The man who broke the BBC | Media | Al Jazeera](https://www.aljazeera.com/opinions/2025/11/28/the-man-who-broke-the-bbc?utm_campaign=stewart-lee-happy-christmas-readers-from-inside-the-north-london-bubble-i-won-t-be-coming-out&utm_medium=referral&utm_source=www.thenerve.news)
 
 The question becomes all the more urgent given the decline in standards among our political class and the extraordinary political pressure brought to bear on the Corporation in recent years.
 
